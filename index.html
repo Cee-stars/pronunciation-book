@@ -3,164 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pronunciation Book — 崩れた英語の音を聞き取る練習</title>
+<title>くずれた英語の音の本</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <h1>Pronunciation Book</h1>
-  <p class="tagline">単語を1つずつ聞き取らない。よく出る「かたまり」を音のまま覚える。</p>
-  <nav class="tabs">
-    <button class="tab" data-view="practice">練習</button>
-    <button class="tab" data-view="list">知識一覧</button>
-    <button class="tab" data-view="add">知識を登録</button>
-  </nav>
+
+<header class="bar">
+  <button id="to-index" class="bar-btn" type="button">もくじ</button>
+  <span id="page-count" class="bar-count"></span>
+  <button id="to-voice" class="bar-btn" type="button">音の設定</button>
 </header>
 
 <main>
-  <!-- ===== 練習 ===== -->
-  <section id="view-practice" class="view">
-    <div class="session-head">
-      <div>
-        <h2 id="session-title">今日覚える知識</h2>
-        <p id="session-sub" class="muted"></p>
+  <!-- もくじ -->
+  <section id="view-index" class="view">
+    <h1 class="book-title">くずれた英語の音の本</h1>
+    <p class="book-lead">英語は、ぜんぶ言わない。<br>どこを捨てるかを決める言葉だ。</p>
+    <button id="resume" class="big-btn" type="button">つづきから読む</button>
+    <nav id="toc"></nav>
+  </section>
+
+  <!-- ページ -->
+  <section id="view-page" class="view hidden">
+    <article id="page" class="paper"></article>
+    <div class="turn">
+      <button id="prev" class="turn-btn" type="button">◀ まえ</button>
+      <button id="next" class="turn-btn primary" type="button">つぎ ▶</button>
+    </div>
+  </section>
+
+  <!-- 音の設定 -->
+  <section id="view-voice" class="view hidden">
+    <article class="paper">
+      <h2>音の設定</h2>
+      <p class="small">読み上げるのは英語だけです。入っている声は端末ごとにちがうので、この設定はこの端末だけのものです。何も選ばなければ、いちばん良い声を自動で選びます。</p>
+      <label class="field-row"><span>声</span><select id="voice-select"></select></label>
+      <div class="row">
+        <button id="voice-test" class="btn" type="button">聞いてみる</button>
+        <span id="voice-status" class="small" role="status" aria-live="polite"></span>
       </div>
-      <label class="date-pick">
-        <span>日付</span>
-        <select id="date-select"></select>
-      </label>
-    </div>
 
-    <div id="rules-box" class="card rules collapsed">
-      <button id="rules-toggle" class="rules-toggle" type="button">この日の共通ルール <span class="chev">▾</span></button>
-      <div id="rules-body"></div>
-    </div>
-
-
-    <div id="voice-box" class="card rules collapsed">
-      <button id="voice-toggle" class="rules-toggle" type="button">音声の設定 <span class="chev">▾</span></button>
-      <div id="voice-body">
-        <p class="small muted">
-          英語だけを読み上げます。入っている声は端末ごとに違うので、この設定は<strong>この端末だけ</strong>のものです。
-          何も選ばなければ、入っている中でいちばん良い声を自動で選びます（一覧も良いと思われる順）。
-        </p>
-        <label class="field-row"><span>声</span><select id="voice-select"></select></label>
+      <fieldset class="field-group">
+        <legend>AI の音声</legend>
+        <label class="check"><input type="checkbox" id="opt-ai-voice"> 端末の声ではなく、置き場（Cloudflare）で作った音を使う</label>
+        <p class="small">作った音は端末にためるので、同じ文は2度作らせません。つながらないときは端末の声に戻ります。</p>
+        <label class="field-row"><span>URL</span><input id="cf-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="空なら、このアドレスの /tts を使う"></label>
+        <label class="field-row"><span>合言葉</span><input id="cf-room" type="text" autocomplete="off" spellcheck="false" placeholder="（任意）置き場に CODE を入れたときだけ"></label>
         <div class="row">
-          <button id="voice-test" class="ghost" type="button">聞いてみる</button>
-          <span id="voice-status" class="small muted" role="status" aria-live="polite"></span>
+          <button id="cf-save" class="btn" type="button">置き場を保存</button>
+          <span id="cf-usage" class="small"></span>
+          <button id="cf-clear" class="btn small-btn" type="button">ためた音を消す</button>
         </div>
-        <fieldset class="field-group">
-          <legend class="small">AI の音声</legend>
-          <label class="check"><input type="checkbox" id="opt-ai-voice"> 端末の声ではなく、置き場（Cloudflare）で作った音を使う</label>
-          <p class="small muted">
-            Cloudflare に置き場（Worker）を1つ作ると、端末の声より自然な音で鳴らせます。
-            作った音は端末にためるので、同じ文は2度作らせません（2回目からはすぐ鳴り、オフラインでも鳴ります）。
-            置き場が無い・つながらない・枠切れのときは、黙って端末の声に戻ります。
-          </p>
-          <label class="field-row"><span>URL</span><input id="cf-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://〇〇.workers.dev"></label>
-          <label class="field-row"><span>合言葉</span><input id="cf-room" type="text" autocomplete="off" spellcheck="false" placeholder="（任意）置き場に CODE を入れたときだけ"></label>
-          <div class="row">
-            <button id="cf-save" class="ghost" type="button">置き場を保存</button>
-            <span id="cf-usage" class="small muted"></span>
-            <button id="cf-clear" class="tiny" type="button">ためた音を消す</button>
-          </div>
-          <details class="dialog-details">
-            <summary class="small">置き場（Worker）の作り方</summary>
-            <ol class="small muted">
-              <li>Cloudflare → Workers &amp; Pages → Create → Worker を作る（名前は何でもよい）。</li>
-              <li>「コードの編集」で、このアプリの <code>cloudflare/worker.mjs</code> の中身をまるごと貼り付けて、保存＋デプロイ。</li>
-              <li>設定 → バインディング → <strong>Workers AI</strong> を追加し、変数名を <code>AI</code> にする。</li>
-              <li>出てきた <code>https://〇〇.workers.dev</code> を上の URL 欄に入れて「置き場を保存」。</li>
-              <li>合言葉を使いたいときだけ、Worker の変数に <code>CODE</code> を足して、同じ文字列を上の合言葉欄に入れる。</li>
-            </ol>
-          </details>
-        </fieldset>
-        <details class="dialog-details">
-          <summary class="small">もっと良い声にしたいとき</summary>
-          <p class="small muted">声の良さは端末に入っている声で決まります。無料で、ぐっと良くなります。</p>
-          <ol class="small muted">
-            <li><strong>iPhone</strong>：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 →
-              「拡張」「プレミアム」と付いたもの（Ava・Samantha など）をダウンロード。</li>
-            <li><strong>Mac</strong>：システム設定 → アクセシビリティ → 読み上げコンテンツ → システムの声 →
-              「英語（アメリカ）」の拡張・プレミアムを追加。</li>
-            <li>落としたら、ここでその声を選び、「聞いてみる」で確かめてください。</li>
-          </ol>
-        </details>
-      </div>
-    </div>
+      </fieldset>
 
-    <div id="progress-bar" class="progress"></div>
-
-    <div id="practice-card" class="card practice"></div>
-
-    <div id="session-done" class="card done hidden">
-      <h3>この日の練習は終わりです</h3>
-      <p class="muted">同じ日をもう一度回すか、別の日付を選んでください。崩れた音は「言えるようになると聞き取れる」ので、翌日にもう一度ステップ4だけやるのが効きます。</p>
-      <button id="restart" class="primary">もう一度この日を練習する</button>
-    </div>
-  </section>
-
-  <!-- ===== 一覧 ===== -->
-  <section id="view-list" class="view hidden">
-    <div class="session-head">
-      <h2>知識一覧</h2>
-      <div class="row">
-        <button id="export" class="ghost">JSONで書き出す</button>
-        <label class="ghost file-label">JSONを読み込む<input id="import" type="file" accept="application/json" hidden></label>
-      </div>
-    </div>
-    <div id="list-body"></div>
-  </section>
-
-  <!-- ===== 登録 ===== -->
-  <section id="view-add" class="view hidden">
-    <h2>知識を登録</h2>
-    <p class="muted">登録日を付けて保存します。その日に登録した知識が「今日覚える知識」として出題されます。</p>
-    <form id="add-form" class="card form">
-      <label>登録日
-        <input name="date" type="date" required>
-      </label>
-      <label>英文
-        <input name="english" type="text" placeholder="and you ask them like" required>
-      </label>
-      <label>崩れた発音（発音記号）
-        <input name="ipa" type="text" placeholder="ənjuˈæs(k)təmaɪk" required>
-      </label>
-      <label>聞こえ方（カタカナ）
-        <input name="kana" type="text" placeholder="エンニュラスタマイク">
-      </label>
-      <label>空耳の例（任意）
-        <input name="mishearing" type="text" placeholder="anyou last a mike">
-      </label>
-      <label>単語ごとの変化（1行に1語、<code>単語 | 発音 | 変化 | 聞こえ方</code>）
-        <textarea name="words" rows="6" placeholder="and | ən | d が消える | エン
-you | ju | 前の n とつながる | ニュ"></textarea>
-      </label>
-      <label>はっきり残る音（カンマ区切り）
-        <input name="keep" type="text" placeholder="you, ask の [æs], like の [aɪk]">
-      </label>
-      <label>補足メモ（1行に1つ）
-        <textarea name="notes" rows="3"></textarea>
-      </label>
-      <label>この日の共通ルール（1行に1つ・同じ日付の知識で共有されます）
-        <textarea name="rules" rows="3" placeholder="and → [ən]：a は [ə] になり、d が消える"></textarea>
-      </label>
-      <div class="row">
-        <button type="submit" class="primary">保存する</button>
-        <span id="add-msg" class="muted"></span>
-      </div>
-    </form>
+      <button id="voice-back" class="big-btn" type="button">本にもどる</button>
+    </article>
   </section>
 </main>
-
-<footer>
-  <p class="muted small">音声は瞬間英作文アプリと同じ読み上げ（Web Speech API・英語のみ）です。「音声の設定」で <strong>AI の音声</strong>（置き場で作った音）に切り替えられます。どちらも合成音声なので、実際のネイティブの崩れ方とは差があります。発音記号とカタカナを主役に、音声は補助として使ってください。</p>
-</footer>
 
 <script src="assets/speech.js"></script>
 <script src="assets/audio.js"></script>
 <script src="assets/aivoice.js"></script>
-<script src="data/seed.js"></script>
+<script src="data/book.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

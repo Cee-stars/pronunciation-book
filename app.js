@@ -1,268 +1,24 @@
-/* Pronunciation Book — 崩れた英語の音を聞き取る練習アプリ
-   手順: 1 カタカナで書く → 2 スクリプト確認 → 3 音の変化を説明 → 4 まねして言う */
+/* くずれた英語の音の本 — 本をめくる仕掛け
+ *
+ * 問題は出さない。点も付けない。ページをめくって読むだけ。
+ * どこまで読んだかはしおりに覚えさせる（戻れるようにするためで、進み具合をせかすためではない）。
+ */
 (function () {
   "use strict";
 
-  var STORE = "pb.store.v1";
-  var PROG = "pb.progress.v1";
-  var REPS_TARGET = 3;
-
-  /* ---------- storage ---------- */
-
-  function todayISO() {
-    var d = new Date(), p = function (n) { return String(n).padStart(2, "0"); };
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-  }
-
-  function read(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) { return fallback; }
-  }
-
-  function write(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-  }
-
-  // 保存形式: { days: [ {date, rules[], tables[], sentences[]} ] }
-  // seed の知識は常に取り込み、ユーザー登録分とマージする。
-  function loadStore() {
-    var saved = read(STORE, { days: [] });
-    var seed = (window.PB_SEED && window.PB_SEED.days) || [];
-    var byDate = {};
-    function slot(date) {
-      if (!byDate[date]) byDate[date] = { date: date, rules: [], tables: [], sentences: [] };
-      return byDate[date];
-    }
-    seed.concat(saved.days || []).forEach(function (day) {
-      var d = slot(day.date);
-      (day.rules || []).forEach(function (r) { if (d.rules.indexOf(r) === -1) d.rules.push(r); });
-      (day.tables || []).forEach(function (t) { d.tables.push(t); });
-      (day.sentences || []).forEach(function (s) {
-        if (!d.sentences.some(function (x) { return x.id === s.id; })) d.sentences.push(s);
-      });
-    });
-    var days = Object.keys(byDate).sort().reverse().map(function (k) { return byDate[k]; });
-    return { days: days };
-  }
-
-  function saveUserDay(date, patch) {
-    var saved = read(STORE, { days: [] });
-    var day = (saved.days || []).filter(function (d) { return d.date === date; })[0];
-    if (!day) {
-      day = { date: date, rules: [], tables: [], sentences: [] };
-      saved.days = (saved.days || []).concat([day]);
-    }
-    if (patch.sentence) day.sentences.push(patch.sentence);
-    (patch.rules || []).forEach(function (r) { if (day.rules.indexOf(r) === -1) day.rules.push(r); });
-    write(STORE, saved);
-  }
-
-  function deleteSentence(date, id) {
-    var saved = read(STORE, { days: [] });
-    (saved.days || []).forEach(function (d) {
-      if (d.date === date) d.sentences = (d.sentences || []).filter(function (s) { return s.id !== id; });
-    });
-    write(STORE, saved);
-  }
-
-  function isUserSentence(date, id) {
-    var saved = read(STORE, { days: [] });
-    return (saved.days || []).some(function (d) {
-      return d.date === date && (d.sentences || []).some(function (s) { return s.id === id; });
-    });
-  }
-
-  function progress() { return read(PROG, {}); }
-
-  function markDone(id) {
-    var p = progress();
-    p[id] = { count: ((p[id] && p[id].count) || 0) + 1, last: todayISO() };
-    write(PROG, p);
-  }
-
-  /* ---------- speech ----------
-     読み上げは瞬間英作文アプリと同じ assets/speech.js（window.SUNKAN_SPEECH）に任せる。
-     声の選び方・iOS の解錠・途中で止まる端末の面倒はぜんぶ向こうに入っている。
-     ここで渡すのは**英語だけ**。日本語は混ざっても落として読ませない。 */
-
+  var MARK = "pb:bookmark";
   var SP = window.SUNKAN_SPEECH || null;
   var AI = window.PB_AIVOICE || null;
-  var refreshAiUsage = function () {};   // 設定を開いたときに差し替わる
+  var refreshAiUsage = function () {};
 
-  /** 英語以外（かな・漢字・全角記号）を落とす。知識に日本語が混ざっても英語だけ鳴らすため */
-  function englishOnly(text) {
-    return String(text == null ? "" : text)
-      .replace(/[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
+  /* ---------- 小道具 ---------- */
 
-  function speechProblem(msg) {
-    var box = $("#voice-status");
-    if (!box) return;
-    box.textContent = msg;
-    box.classList.add("bad");
-  }
-
-  function speechNote(msg) {
-    var box = $("#voice-status");
-    if (!box) return;
-    box.textContent = msg;
-    box.classList.remove("bad");
-  }
-
-  /** 端末の声で鳴らす */
-  function deviceSay(clean, rate, onend) {
-    if (!SP || !SP.supported()) {
-      speechProblem("この端末では読み上げが使えません。発音記号とカタカナで練習してください。");
-      return;
-    }
-    SP.speak(clean, {
-      lang: "en-US",
-      rate: rate,
-      onend: typeof onend === "function" ? onend : null,
-      onerror: function (info) { speechProblem(info && info.message ? info.message : "音が出ませんでした。"); }
-    });
-  }
-
-  /**
-   * 英語を鳴らす。AI の音声が入っていればそちらを先に試し、
-   * 鳴らせなかったときだけ端末の声に戻す（瞬間英作文と同じ戻り方）。
-   */
-  function say(text, rate, onend) {
-    var clean = englishOnly(text);
-    if (!clean) return;
-    var box = $("#voice-status");
-    if (box) { box.textContent = ""; box.classList.remove("bad"); }
-
-    if (AI && AI.enabled() && AI.supported()) {
-      if (SP && SP.supported()) SP.cancel();   // 二重に鳴らさない
-      AI.wake();
-      AI.speak(clean, rate, {
-        onend: onend,
-        onstatus: function (msg) { speechNote(msg); refreshAiUsage(); }
-      }).then(function (played) {
-        if (!played) deviceSay(clean, rate, onend);
-      }, function () { deviceSay(clean, rate, onend); });
-      return;
-    }
-    if (AI) AI.stop();
-    deviceSay(clean, rate, onend);
-  }
-
-  /** 瞬間英作文と同じく、普通 → 普通 → ゆっくり を鳴り終わりでつなぐ（重ならない） */
-  function sayThrice(text) {
-    say(text, 1, function () {
-      say(text, 1, function () { say(text, 0.75); });
-    });
-  }
-
-  function audioRow(text, opts) {
-    var wrap = el("div", "audio-row");
-    wrap.appendChild(btn("▶ 再生", "audio", function () { say(text, 1); }));
-    wrap.appendChild(btn("▶ ゆっくり", "audio", function () { say(text, 0.6); }));
-    if (opts && opts.loop) {
-      wrap.appendChild(btn("▶▶ 3回続けて", "audio", function () { sayThrice(text); }));
-    }
-    return wrap;
-  }
-
-  /** 声の一覧。端末によっては遅れて届くので、届いたら並べ直す */
-  function setupVoicePicker() {
-    var sel = $("#voice-select"), status = $("#voice-status");
-    if (!sel) return;
-    if (!SP || !SP.supported()) {
-      sel.disabled = true;
-      speechProblem("この端末では読み上げが使えません。");
-      return;
-    }
-    function fill() {
-      var list = SP.voices();
-      var chosen = SP.chosenVoice();
-      sel.innerHTML = "";
-      var auto = el("option", null, "おまかせ（自動で良い声を選ぶ）" + (SP.voiceName() ? "：" + SP.voiceName() : ""));
-      auto.value = "";
-      sel.appendChild(auto);
-      list.forEach(function (v) {
-        var o = el("option", null, v.name + "（" + v.lang + "）");
-        o.value = v.id;
-        sel.appendChild(o);
-      });
-      sel.value = chosen || "";
-      if (!list.length && status) status.textContent = "英語の声が見つかりません。端末の設定から英語の声を追加してください。";
-    }
-    fill();
-    var tries = 0;
-    var timer = setInterval(function () {
-      tries++;
-      if (SP.ready() || tries > 10) { fill(); clearInterval(timer); }
-    }, 400);
-    sel.addEventListener("change", function () {
-      SP.setVoice(sel.value);
-      fill();
-      say("How much does this cost?", 1);
-    });
-    var test = $("#voice-test");
-    if (test) test.addEventListener("click", function () { say("How much does this cost?", 1); });
-    SP.onProblem(function (info) { speechProblem(info && info.message ? info.message : "音が出ませんでした。"); });
-  }
-
-  /** AI の音声（置き場で作った音）の設定 */
-  function setupAiVoice() {
-    var chk = $("#opt-ai-voice"), url = $("#cf-url"), room = $("#cf-room"),
-        save = $("#cf-save"), clear = $("#cf-clear"), usage = $("#cf-usage");
-    if (!chk) return;
-    if (!AI || !AI.supported()) {
-      chk.disabled = true;
-      if (usage) usage.textContent = "この端末では音をためられないので使えません。";
-      return;
-    }
-    function showUsage() {
-      AI.usage().then(function (u) {
-        usage.textContent = "ためた音：" + u.count + "個 / " + AI.humanBytes(u.bytes);
-      });
-    }
-    refreshAiUsage = showUsage;   // 音が増えたら呼ばれる
-    chk.checked = AI.enabled();
-    url.value = AI.url();
-    room.value = AI.code();
-    showUsage();
-
-    chk.addEventListener("change", function () {
-      AI.setEnabled(chk.checked);
-      if (!chk.checked) { speechNote("端末の声に戻しました。"); return; }
-      AI.wake();
-      speechNote(AI.url()
-        ? "AI の音声を使います。はじめの1回だけ作るのに少しかかります。"
-        : "AI の音声を使います（このアドレスの /tts を使います）。はじめの1回だけ作るのに少しかかります。");
-    });
-    save.addEventListener("click", function () {
-      var typed = url.value.trim();
-      if (typed && !/^https?:\/\//i.test(typed)) {
-        speechProblem("URL が違います。https:// から始まる Worker の URL を入れてください。");
-        return;
-      }
-      AI.setConfig(typed, room.value);
-      url.value = AI.url();
-      room.value = AI.code();
-      speechNote(typed
-        ? "置き場を保存しました。「聞いてみる」で確かめてください。"
-        : "URL は空のままにしました。このアドレスの /tts を使います。");
-    });
-    clear.addEventListener("click", function () {
-      if (!confirm("ためた音をぜんぶ消しますか？（また作り直せます）")) return;
-      AI.clear().then(function () { showUsage(); speechNote("ためた音を消しました。"); });
-    });
-  }
-
-  /* ---------- dom helpers ---------- */
+  function $(sel) { return document.querySelector(sel); }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
+    if (text !== undefined && text !== null) n.textContent = text;
     return n;
   }
 
@@ -273,413 +29,328 @@
     return b;
   }
 
-  function $(sel) { return document.querySelector(sel); }
+  /* ---------- 読み上げ ---------- */
 
-  /* ---------- state ---------- */
-
-  var store = loadStore();
-  var session = { date: null, queue: [], index: 0, step: 1, answer: "", reps: 0 };
-
-  function dayFor(date) {
-    return store.days.filter(function (d) { return d.date === date; })[0] || null;
+  /** 英語以外（かな・漢字・全角記号）は落とす。読むのは英語だけ */
+  function englishOnly(text) {
+    return String(text == null ? "" : text)
+      .replace(/[　-〿぀-ヿ㐀-䶿一-鿿＀-￯]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
-  /* ---------- views ---------- */
+  function note(msg, bad) {
+    var box = $("#voice-status");
+    if (!box) return;
+    box.textContent = msg || "";
+    box.classList.toggle("bad", !!bad);
+  }
 
-  function showView(name) {
-    ["practice", "list", "add"].forEach(function (v) {
-      $("#view-" + v).classList.toggle("hidden", v !== name);
+  function deviceSay(clean, rate, onend) {
+    if (!SP || !SP.supported()) { note("この端末では読み上げが使えません。", true); return; }
+    SP.speak(clean, {
+      lang: "en-US", rate: rate,
+      onend: typeof onend === "function" ? onend : null,
+      onerror: function (info) { note(info && info.message ? info.message : "音が出ませんでした。", true); }
     });
-    document.querySelectorAll(".tab").forEach(function (t) {
-      t.classList.toggle("active", t.dataset.view === name);
-    });
-    if (name === "list") renderList();
   }
 
-  function initDates() {
-    var sel = $("#date-select");
-    sel.innerHTML = "";
-    store.days.forEach(function (d) {
-      var o = el("option", null, d.date + (d.date === todayISO() ? "（今日）" : ""));
-      o.value = d.date;
-      sel.appendChild(o);
-    });
-    var today = todayISO();
-    sel.value = store.days.some(function (d) { return d.date === today; }) ? today
-              : (store.days[0] ? store.days[0].date : "");
-    sel.onchange = function () { startSession(sel.value); };
-  }
-
-  function startSession(date) {
-    var day = dayFor(date);
-    session = { date: date, queue: day ? day.sentences.slice() : [], index: 0, step: 1, answer: "", reps: 0 };
-    var isToday = date === todayISO();
-    $("#session-title").textContent = isToday ? "今日覚える知識" : date + " の知識";
-    $("#session-sub").textContent = session.queue.length
-      ? session.queue.length + "文 ／ 1文ずつステップ1〜4で進めます"
-      : "この日に登録された知識はありません";
-    renderRules(day);
-    $("#session-done").classList.add("hidden");
-    $("#practice-card").classList.remove("hidden");
-    render();
-  }
-
-  function renderRules(day) {
-    var box = $("#rules-box"), body = $("#rules-body");
-    body.innerHTML = "";
-    if (!day || (!day.rules.length && !day.tables.length)) { box.classList.add("hidden"); return; }
-    box.classList.remove("hidden");
-    if (day.rules.length) {
-      var ul = el("ul");
-      day.rules.forEach(function (r) { ul.appendChild(el("li", null, r)); });
-      body.appendChild(ul);
+  /** AI の音声があればそちらを先に。鳴らせなければ端末の声に戻す */
+  function say(text, rate, onend) {
+    var clean = englishOnly(text);
+    if (!clean) return;
+    note("");
+    if (AI && AI.enabled() && AI.supported()) {
+      if (SP && SP.supported()) SP.cancel();
+      AI.wake();
+      AI.speak(clean, rate, {
+        onend: onend,
+        onstatus: function (m) { note(m); refreshAiUsage(); }
+      }).then(function (played) { if (!played) deviceSay(clean, rate, onend); },
+              function () { deviceSay(clean, rate, onend); });
+      return;
     }
-    (day.tables || []).forEach(function (t) { body.appendChild(buildTable(t.headers, t.rows, t.title)); });
+    if (AI) AI.stop();
+    deviceSay(clean, rate, onend);
   }
 
-  function buildTable(headers, rows, title) {
+  function speakButton(text) {
     var wrap = el("div");
-    if (title) wrap.appendChild(el("p", "small muted", title));
-    var table = el("table"), thead = el("thead"), tr = el("tr");
-    headers.forEach(function (h) { tr.appendChild(el("th", null, h)); });
-    thead.appendChild(tr);
-    var tbody = el("tbody");
-    rows.forEach(function (r) {
-      var row = el("tr");
-      r.forEach(function (c) { row.appendChild(el("td", null, c)); });
-      tbody.appendChild(row);
-    });
-    table.appendChild(thead); table.appendChild(tbody);
-    wrap.appendChild(table);
+    wrap.appendChild(btn("🔊 聞く", "speak", function () { say(text, 1); }));
+    wrap.appendChild(btn("🐢 ゆっくり", "speak", function () { say(text, 0.6); }));
     return wrap;
   }
 
-  function renderProgress() {
-    var bar = $("#progress-bar");
-    bar.innerHTML = "";
-    session.queue.forEach(function (_, i) {
-      bar.appendChild(el("div", "dot " + (i < session.index ? "done" : i === session.index ? "current" : "")));
+  /* ---------- 口の形 ---------- */
+
+  function mouthSvg(shape) {
+    var w = 72, h = 56;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("width", w); svg.setAttribute("height", h);
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    var e = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+    e.setAttribute("cx", 36); e.setAttribute("cy", 28);
+    if (shape === "round") { e.setAttribute("rx", 14); e.setAttribute("ry", 16); }
+    else if (shape === "wide") { e.setAttribute("rx", 26); e.setAttribute("ry", 8); }
+    else { e.setAttribute("rx", 17); e.setAttribute("ry", 22); }   // open
+    e.setAttribute("fill", "#f7e4de");
+    e.setAttribute("stroke", "#b4542c");
+    e.setAttribute("stroke-width", "3");
+    svg.appendChild(e);
+    return svg;
+  }
+
+  /* ---------- ページを紙に起こす ---------- */
+
+  function renderBlock(b) {
+    if (b.t === "h") return el("h2", null, b.text);
+    if (b.t === "p") return el("p", null, b.text);
+
+    if (b.t === "kana") {
+      var k = el("div", "kana-block");
+      if (b.en) k.appendChild(el("div", "en", b.en));
+      k.appendChild(el("div", "kana", b.kana));
+      if (b.ipa) k.appendChild(el("div", "ipa", "[" + b.ipa + "]"));
+      if (b.en) k.appendChild(speakButton(b.en));
+      return k;
+    }
+
+    if (b.t === "word") {
+      var w = el("div", "word");
+      var head = el("div", "head");
+      head.appendChild(el("b", null, b.word));
+      head.appendChild(el("span", "k", b.kana));
+      if (b.name) head.appendChild(el("span", "nm", b.name));
+      w.appendChild(head);
+      w.appendChild(el("div", "tx", b.text));
+      return w;
+    }
+
+    if (b.t === "name") {
+      var n = el("div", "box name");
+      n.appendChild(el("span", "nm", b.name));
+      n.appendChild(el("span", null, b.text));
+      return n;
+    }
+
+    if (b.t === "soramimi") {
+      var s = el("div", "box soramimi");
+      s.appendChild(el("span", "label", "空耳"));
+      s.appendChild(el("span", null, b.text));
+      return s;
+    }
+
+    if (b.t === "keep") {
+      var kp = el("div", "box keep");
+      kp.appendChild(el("span", "label", "のこす音"));
+      kp.appendChild(el("span", null, b.text));
+      return kp;
+    }
+
+    if (b.t === "wrong") {
+      var g = el("div", "box wrong");
+      g.appendChild(el("span", "label", "よくある勘ちがい"));
+      g.appendChild(el("span", "bad", b.bad));
+      g.appendChild(el("span", "good", b.good));
+      return g;
+    }
+
+    if (b.t === "mouth") {
+      var m = el("div", "mouth");
+      m.appendChild(mouthSvg(b.shape));
+      m.appendChild(el("div", "cap", b.caption));
+      return m;
+    }
+
+    if (b.t === "teach") {
+      var t = el("div", "teach");
+      t.appendChild(el("span", "label", "だれかに教えるときの三行"));
+      var ol = el("ol");
+      [["何が起きている", b.what], ["なぜ起きる", b.why], ["やってみせる一手", b.show]].forEach(function (pair) {
+        var li = el("li");
+        li.appendChild(el("b", null, pair[0]));
+        li.appendChild(el("span", null, pair[1]));
+        ol.appendChild(li);
+      });
+      t.appendChild(ol);
+      if (b.wrong) t.appendChild(el("div", "foot", "よくある勘ちがい　" + b.wrong));
+      if (b.keep) t.appendChild(el("div", "foot", "ここだけ守れば通じる　" + b.keep));
+      return t;
+    }
+
+    if (b.t === "script") {
+      var sc = el("div", "script");
+      sc.appendChild(el("div", "t", b.title));
+      b.lines.forEach(function (line) { sc.appendChild(el("p", null, line)); });
+      return sc;
+    }
+
+    if (b.t === "end") {
+      var e2 = el("div", "end");
+      e2.appendChild(el("span", "label", "ひとことで言うと"));
+      e2.appendChild(el("span", null, b.text));
+      return e2;
+    }
+
+    return el("p", null, b.text || "");
+  }
+
+  /* ---------- 本 ---------- */
+
+  var pages = [];      // 全ページを1列に並べたもの
+  var at = 0;
+
+  function flatten() {
+    pages = [];
+    (window.PB_BOOK.chapters || []).forEach(function (chap) {
+      chap.pages.forEach(function (pg) {
+        pages.push({ chapter: chap, page: pg });
+      });
     });
   }
 
-  function stepStrip(current) {
-    var labels = ["1 カタカナで書く", "2 スクリプト確認", "3 音の変化", "4 まねして言う"];
-    var strip = el("div", "steps");
-    labels.forEach(function (l, i) {
-      var n = i + 1;
-      strip.appendChild(el("span", "step " + (n === current ? "on" : n < current ? "past" : ""), l));
-    });
-    return strip;
+  function saveMark() {
+    try { localStorage.setItem(MARK, pages[at].page.id); } catch (e) { /* 入れられなくても読める */ }
   }
 
-  function render() {
-    renderProgress();
-    var card = $("#practice-card");
-    card.innerHTML = "";
-    var s = session.queue[session.index];
+  function markedIndex() {
+    var id = "";
+    try { id = localStorage.getItem(MARK) || ""; } catch (e) { id = ""; }
+    for (var i = 0; i < pages.length; i++) if (pages[i].page.id === id) return i;
+    return -1;
+  }
 
-    if (!s) {
-      card.classList.add("hidden");
-      if (session.queue.length) $("#session-done").classList.remove("hidden");
-      else {
-        card.classList.remove("hidden");
-        card.appendChild(el("p", "muted", "「知識を登録」タブからこの日の発音知識を追加してください。"));
-      }
+  function show(view) {
+    ["index", "page", "voice"].forEach(function (v) {
+      $("#view-" + v).classList.toggle("hidden", v !== view);
+    });
+    $("#page-count").textContent = view === "page" ? (at + 1) + " / " + pages.length : "";
+    window.scrollTo(0, 0);
+  }
+
+  function openPage(i) {
+    at = Math.max(0, Math.min(pages.length - 1, i));
+    var paper = $("#page");
+    paper.innerHTML = "";
+    pages[at].page.blocks.forEach(function (b) { paper.appendChild(renderBlock(b)); });
+    $("#prev").disabled = at === 0;
+    var last = at === pages.length - 1;
+    $("#next").textContent = last ? "もくじへ ▶" : "つぎ ▶";
+    saveMark();
+    show("page");
+  }
+
+  function renderToc() {
+    var toc = $("#toc");
+    toc.innerHTML = "";
+    var here = markedIndex();
+    var n = 0;
+    (window.PB_BOOK.chapters || []).forEach(function (chap) {
+      var h = el("h2", null, chap.title);
+      if (chap.date) h.appendChild(el("span", "chap-date", chap.date));
+      toc.appendChild(h);
+      chap.pages.forEach(function (pg) {
+        var i = n++;
+        var b = btn("", null, function () { openPage(i); });
+        b.appendChild(el("span", "no", String(i + 1)));
+        b.appendChild(el("span", null, pg.title));
+        if (i === here) b.classList.add("here");
+        toc.appendChild(b);
+      });
+    });
+    var resume = $("#resume");
+    resume.textContent = here > 0 ? "つづきから読む（" + (here + 1) + "ページ目）" : "はじめから読む";
+  }
+
+  /* ---------- 音の設定 ---------- */
+
+  function setupVoicePicker() {
+    var sel = $("#voice-select");
+    if (!SP || !SP.supported()) { sel.disabled = true; note("この端末では読み上げが使えません。", true); return; }
+    function fill() {
+      var list = SP.voices(), chosen = SP.chosenVoice();
+      sel.innerHTML = "";
+      var auto = el("option", null, "おまかせ" + (SP.voiceName() ? "（いまは " + SP.voiceName() + "）" : ""));
+      auto.value = "";
+      sel.appendChild(auto);
+      list.forEach(function (v) {
+        var o = el("option", null, v.name + "（" + v.lang + "）");
+        o.value = v.id;
+        sel.appendChild(o);
+      });
+      sel.value = chosen || "";
+    }
+    fill();
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (SP.ready() || tries > 10) { fill(); clearInterval(timer); }
+    }, 400);
+    sel.addEventListener("change", function () { SP.setVoice(sel.value); fill(); say("How much does this cost?", 1); });
+    $("#voice-test").addEventListener("click", function () { say("How much does this cost?", 1); });
+    SP.onProblem(function (info) { note(info && info.message ? info.message : "音が出ませんでした。", true); });
+  }
+
+  function setupAiVoice() {
+    var chk = $("#opt-ai-voice"), url = $("#cf-url"), room = $("#cf-room"),
+        save = $("#cf-save"), clear = $("#cf-clear"), usage = $("#cf-usage");
+    if (!AI || !AI.supported()) {
+      chk.disabled = true;
+      usage.textContent = "この端末では音をためられないので使えません。";
       return;
     }
-
-    card.appendChild(stepStrip(session.step));
-    card.appendChild(el("p", "muted small", "第" + (session.index + 1) + "文 / " + session.queue.length));
-
-    if (session.step === 1) renderStep1(card, s);
-    if (session.step === 2) renderStep2(card, s);
-    if (session.step === 3) renderStep3(card, s);
-    if (session.step === 4) renderStep4(card, s);
-  }
-
-  /* --- ステップ1：聞こえたとおりにカタカナで書く --- */
-  function renderStep1(card, s) {
-    card.appendChild(el("p", "step-title", "聞こえたとおりにカタカナで書く"));
-    card.appendChild(el("p", "step-hint",
-      "単語の区切りは考えない。ひとかたまりの音として聞く。全部で " + s.words.length + " 語、はっきり残る音は " + (s.keep || []).length + " か所。"));
-    card.appendChild(audioRow(s.english, { loop: true }));
-
-    var box = el("div", "answer-box");
-    box.appendChild(el("label", null, "聞こえたカタカナ"));
-    var ta = el("textarea");
-    ta.rows = 2;
-    ta.placeholder = "例）エンニュラ...";
-    ta.value = session.answer;
-    ta.addEventListener("input", function () { session.answer = ta.value; });
-    box.appendChild(ta);
-    card.appendChild(box);
-
-    var actions = el("div", "actions");
-    actions.appendChild(btn("スクリプトを見る →", "primary", function () { session.step = 2; render(); }));
-    card.appendChild(actions);
-  }
-
-  /* --- ステップ2：英文を見て、どの単語だったか確認 --- */
-  function renderStep2(card, s) {
-    card.appendChild(el("p", "step-title", "英文を見て、どの単語だったか確認する"));
-    card.appendChild(el("p", "step-hint", "自分のカタカナと、実際の音の並びを見比べる。ここで「どこを取り違えたか」が分かる。"));
-    card.appendChild(el("p", "english", s.english));
-    card.appendChild(el("div", "ipa", "[" + s.ipa + "]"));
-    card.appendChild(audioRow(s.english, { loop: true }));
-
-    var cmp = el("div", "compare");
-    var mine = el("div");
-    mine.appendChild(el("span", "lbl", "あなたのカタカナ"));
-    mine.appendChild(el("div", null, session.answer.trim() || "（未入力）"));
-    var real = el("div");
-    real.appendChild(el("span", "lbl", "聞こえ方の例"));
-    real.appendChild(el("div", "kana", s.kana || "—"));
-    if (s.mishearing) real.appendChild(el("div", "mishear", "空耳：" + s.mishearing));
-    cmp.appendChild(mine); cmp.appendChild(real);
-    card.appendChild(cmp);
-
-    card.appendChild(el("p", "small muted", "単語と音の対応"));
-    var map = el("div", "wordmap");
-    s.words.forEach(function (w) {
-      var chip = el("div", "chip");
-      chip.appendChild(el("b", null, w.word));
-      chip.appendChild(el("span", null, w.kana || w.ipa));
-      map.appendChild(chip);
-    });
-    card.appendChild(map);
-
-    var actions = el("div", "actions");
-    actions.appendChild(btn("← もう一度聞く", "ghost", function () { session.step = 1; render(); }));
-    actions.appendChild(btn("音の変化を見る →", "primary", function () { session.step = 3; render(); }));
-    card.appendChild(actions);
-  }
-
-  /* --- ステップ3：どの音が消えたか・変わったかを単語ごとに --- */
-  function renderStep3(card, s) {
-    card.appendChild(el("p", "step-title", "どの音が消えたか・変わったかを単語ごとに見る"));
-    card.appendChild(el("p", "step-hint", "同じ変化はほかの文でも何度も出てくる。パターンとして覚える。"));
-    card.appendChild(el("p", "english", s.english));
-    card.appendChild(el("div", "ipa", "[" + s.ipa + "]"));
-
-    var ul = el("ul", "wordlist");
-    s.words.forEach(function (w) {
-      var li = el("li");
-      var head = el("div");
-      head.appendChild(el("b", null, w.word));
-      head.appendChild(el("span", null, " → [" + w.ipa + "]" + (w.kana ? " ／ " + w.kana : "")));
-      li.appendChild(head);
-      if (w.change) li.appendChild(el("span", "ch", w.change));
-      li.appendChild(audioRow(w.word, {}));
-      ul.appendChild(li);
-    });
-    card.appendChild(ul);
-
-    card.appendChild(buildTable(
-      ["単語", "変化", "聞こえ方"],
-      s.words.map(function (w) { return [w.word + " → [" + w.ipa + "]", w.change || "—", w.kana || "—"]; })
-    ));
-
-    if ((s.keep || []).length) {
-      var keep = el("div", "keep");
-      keep.appendChild(el("b", null, "はっきり残る音："));
-      keep.appendChild(el("span", null, s.keep.join(" / ")));
-      keep.appendChild(el("div", "small muted", "この音だけ取れれば、残りは文脈で補える。"));
-      card.appendChild(keep);
+    function showUsage() {
+      AI.usage().then(function (u) { usage.textContent = "ためた音：" + u.count + "個 / " + AI.humanBytes(u.bytes); });
     }
-    if ((s.notes || []).length) {
-      var notes = el("ul", "notes");
-      s.notes.forEach(function (n) { notes.appendChild(el("li", null, n)); });
-      card.appendChild(notes);
-    }
+    refreshAiUsage = showUsage;
+    chk.checked = AI.enabled();
+    url.value = AI.url();
+    room.value = AI.code();
+    showUsage();
 
-    var actions = el("div", "actions");
-    actions.appendChild(btn("← 単語の対応に戻る", "ghost", function () { session.step = 2; render(); }));
-    actions.appendChild(btn("まねして言う →", "primary", function () { session.reps = 0; session.step = 4; render(); }));
-    card.appendChild(actions);
-  }
-
-  /* --- ステップ4：崩れた音のとおりにまねして言う --- */
-  function renderStep4(card, s) {
-    card.appendChild(el("p", "step-title", "崩れた音のとおりにまねして言う"));
-    card.appendChild(el("p", "step-hint", "ここが一番大事。自分で言える音は聞き取れるようになる。消える音は口の形だけ作って、声は出さない。"));
-    card.appendChild(el("div", "ipa big", "[" + s.ipa + "]"));
-    if (s.kana) card.appendChild(el("p", "kana", s.kana));
-    card.appendChild(audioRow(s.english, { loop: true }));
-    card.appendChild(el("p", "small muted", s.english));
-
-    var reps = el("div", "reps");
-    reps.appendChild(el("span", "small muted", "声に出した回数："));
-    for (var i = 1; i <= REPS_TARGET; i++) {
-      reps.appendChild(el("span", "pip " + (i <= session.reps ? "on" : ""), String(i)));
-    }
-    var sayBtn = btn("言えた（+1）", "ghost", function () {
-      if (session.reps < REPS_TARGET) { session.reps++; render(); }
+    chk.addEventListener("change", function () {
+      AI.setEnabled(chk.checked);
+      if (!chk.checked) { note("端末の声に戻しました。"); return; }
+      AI.wake();
+      note(AI.url() ? "AI の音声を使います。はじめの1回だけ作るのに少しかかります。"
+                    : "AI の音声を使います（このアドレスの /tts を使います）。");
     });
-    reps.appendChild(sayBtn);
-    card.appendChild(reps);
-
-    var actions = el("div", "actions");
-    actions.appendChild(btn("← 変化を見直す", "ghost", function () { session.step = 3; render(); }));
-    var last = session.index === session.queue.length - 1;
-    var next = btn(last ? "この日の練習を終える" : "次の文へ →", "primary", function () {
-      markDone(s.id);
-      session.index++;
-      session.step = 1;
-      session.answer = "";
-      session.reps = 0;
-      render();
+    save.addEventListener("click", function () {
+      var typed = url.value.trim();
+      if (typed && !/^https?:\/\//i.test(typed)) { note("URL が違います。https:// から始まるものを入れてください。", true); return; }
+      AI.setConfig(typed, room.value);
+      url.value = AI.url();
+      room.value = AI.code();
+      note(typed ? "置き場を保存しました。「聞いてみる」で確かめてください。"
+                 : "URL は空のままにしました。このアドレスの /tts を使います。");
     });
-    next.disabled = session.reps < REPS_TARGET;
-    if (next.disabled) next.title = REPS_TARGET + "回、崩れた音のとおりに声に出してから進みます";
-    actions.appendChild(next);
-    card.appendChild(actions);
-    if (next.disabled) card.appendChild(el("p", "small muted", REPS_TARGET + "回声に出すと次へ進めます。"));
-  }
-
-  /* ---------- 一覧 ---------- */
-
-  function renderList() {
-    var body = $("#list-body");
-    body.innerHTML = "";
-    var p = progress();
-    if (!store.days.length) { body.appendChild(el("p", "muted", "まだ知識がありません。")); return; }
-    store.days.forEach(function (day) {
-      var g = el("div", "day-group");
-      var h = el("h3");
-      h.appendChild(el("span", null, day.date + (day.date === todayISO() ? "（今日）" : "")));
-      h.appendChild(el("span", "badge", day.sentences.length + "文"));
-      g.appendChild(h);
-      if (day.rules.length) {
-        var ul = el("ul", "notes");
-        day.rules.forEach(function (r) { ul.appendChild(el("li", null, r)); });
-        g.appendChild(ul);
-      }
-      day.sentences.forEach(function (s) {
-        var item = el("div", "item");
-        item.appendChild(el("div", "en", s.english));
-        item.appendChild(el("div", "ip", "[" + s.ipa + "]"));
-        if (s.kana) item.appendChild(el("div", "kana small", s.kana));
-        var row = el("div", "row");
-        var count = (p[s.id] && p[s.id].count) || 0;
-        row.appendChild(el("span", "badge", count ? "練習 " + count + "回（最後：" + p[s.id].last + "）" : "未練習"));
-        row.appendChild(btn("▶ 音声", "tiny", function () { say(s.english, 1); }));
-        row.appendChild(btn("この文から練習", "tiny", function () {
-          startSession(day.date);
-          var i = session.queue.findIndex(function (x) { return x.id === s.id; });
-          session.index = i < 0 ? 0 : i;
-          session.step = 1;
-          $("#date-select").value = day.date;
-          showView("practice");
-          render();
-        }));
-        if (isUserSentence(day.date, s.id)) {
-          row.appendChild(btn("削除", "tiny", function () {
-            if (!confirm("この知識を削除しますか？\n" + s.english)) return;
-            deleteSentence(day.date, s.id);
-            store = loadStore();
-            initDates();
-            renderList();
-          }));
-        }
-        item.appendChild(row);
-        g.appendChild(item);
-      });
-      var practice = btn("この日を練習する", "ghost", function () {
-        $("#date-select").value = day.date;
-        startSession(day.date);
-        showView("practice");
-      });
-      g.appendChild(practice);
-      body.appendChild(g);
+    clear.addEventListener("click", function () {
+      if (!confirm("ためた音をぜんぶ消しますか？（また作り直せます）")) return;
+      AI.clear().then(function () { showUsage(); note("ためた音を消しました。"); });
     });
   }
 
-  /* ---------- 登録 ---------- */
+  /* ---------- 組み立て ---------- */
 
-  function parseWords(text) {
-    return text.split("\n").map(function (line) { return line.trim(); }).filter(Boolean).map(function (line) {
-      var parts = line.split("|").map(function (x) { return x.trim(); });
-      return { word: parts[0] || "", ipa: parts[1] || "", change: parts[2] || "", kana: parts[3] || "" };
-    }).filter(function (w) { return w.word; });
-  }
+  flatten();
+  renderToc();
 
-  function setupAddForm() {
-    var form = $("#add-form");
-    form.date.value = todayISO();
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = form;
-      var words = parseWords(f.words.value);
-      if (!words.length) { $("#add-msg").textContent = "単語ごとの変化を1行以上入力してください。"; return; }
-      var date = f.date.value;
-      var sentence = {
-        id: "u" + Date.now(),
-        english: f.english.value.trim(),
-        ipa: f.ipa.value.trim().replace(/^\[|\]$/g, ""),
-        kana: f.kana.value.trim(),
-        mishearing: f.mishearing.value.trim(),
-        words: words,
-        keep: f.keep.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean),
-        notes: f.notes.value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean)
-      };
-      var rules = f.rules.value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-      saveUserDay(date, { sentence: sentence, rules: rules });
-      store = loadStore();
-      initDates();
-      $("#add-msg").textContent = date + " に保存しました。";
-      var keptDate = date;
-      f.reset();
-      f.date.value = keptDate;
-      if (date === $("#date-select").value) startSession(date);
-    });
-  }
-
-  function setupIO() {
-    $("#export").addEventListener("click", function () {
-      var blob = new Blob([JSON.stringify({ days: store.days, progress: progress() }, null, 2)], { type: "application/json" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "pronunciation-book-" + todayISO() + ".json";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-    $("#import").addEventListener("change", function (e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        try {
-          var data = JSON.parse(reader.result);
-          (data.days || []).forEach(function (day) {
-            (day.sentences || []).forEach(function (s) { saveUserDay(day.date, { sentence: s, rules: day.rules || [] }); });
-            if (!(day.sentences || []).length) saveUserDay(day.date, { rules: day.rules || [] });
-          });
-          if (data.progress) write(PROG, Object.assign(progress(), data.progress));
-          store = loadStore();
-          initDates();
-          renderList();
-          alert("読み込みました。");
-        } catch (err) { alert("JSONを読み込めませんでした。"); }
-      };
-      reader.readAsText(file);
-      e.target.value = "";
-    });
-  }
-
-  /* ---------- init ---------- */
-
-  document.querySelectorAll(".tab").forEach(function (t) {
-    t.addEventListener("click", function () { showView(t.dataset.view); });
+  $("#to-index").addEventListener("click", function () { renderToc(); show("index"); });
+  $("#to-voice").addEventListener("click", function () { show("voice"); });
+  $("#voice-back").addEventListener("click", function () { renderToc(); show("index"); });
+  $("#resume").addEventListener("click", function () { openPage(Math.max(0, markedIndex())); });
+  $("#prev").addEventListener("click", function () { openPage(at - 1); });
+  $("#next").addEventListener("click", function () {
+    if (at === pages.length - 1) { renderToc(); show("index"); return; }
+    openPage(at + 1);
   });
-  $("#rules-toggle").addEventListener("click", function () { $("#rules-box").classList.toggle("collapsed"); });
-  $("#voice-toggle").addEventListener("click", function () { $("#voice-box").classList.toggle("collapsed"); });
-  $("#restart").addEventListener("click", function () { startSession(session.date); });
+  document.addEventListener("keydown", function (e) {
+    if ($("#view-page").classList.contains("hidden")) return;
+    if (e.key === "ArrowRight") $("#next").click();
+    if (e.key === "ArrowLeft" && at > 0) openPage(at - 1);
+  });
 
-  initDates();
   setupVoicePicker();
   setupAiVoice();
-  setupAddForm();
-  setupIO();
-  showView("practice");
-  startSession($("#date-select").value || todayISO());
+  show("index");
 })();
