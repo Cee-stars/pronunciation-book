@@ -1,18 +1,24 @@
 /* Pronunciation Book — AI の音声を作る置き場（Cloudflare Worker）
  *
- * 役目はひとつだけ。**英文を受け取って、音（mp3）を作って返す**。
+ * **POST /tts** に英文を渡すと、音（mp3）を作って返す。それだけ。
  * 音は預からない（しまうのは端末のほう。同じ文は 2 度作らせない）。
  *
- * 置き方（npm もビルドも要らない）:
- *   1. Cloudflare → Workers & Pages → Create → Worker を作る（名前は何でもよい）
- *   2. 「コードの編集」で、このファイルの中身をまるごと貼り付けて保存＋デプロイ
- *   3. 設定 → バインディング → **Workers AI** を追加し、変数名を **AI** にする
- *   4. 出てきた https://〇〇.workers.dev をアプリの「音声の設定 → AI の音声 → URL」に入れる
+ * アプリ（index.html など）は静的ファイルとして同じ Worker が配る（wrangler.jsonc の assets）。
+ * だから /tts は**アプリと同じアドレス**にあり、アプリ側に URL を入れる必要がない。
+ *
+ * 置き方:
+ *   リポジトリと繋がっているので、**main に push すれば勝手にビルドされてデプロイされる**。
+ *   画面でコードを貼る必要も、バインディングを足す必要もない（wrangler.jsonc に書いてある）。
+ *
+ * 別の Worker に手で貼って使うこともできる。そのときは
+ *   設定 → バインディング → Workers AI を追加して変数名を AI にし、
+ *   出てきた https://〇〇.workers.dev をアプリの「AI の音声 → URL」に入れる。
  *
  * 合言葉（任意）:
  *   設定 → 変数とシークレット に **CODE** を足すと、その合言葉を送ってきた人にしか
  *   使わせない。URL を知られたときに無料枠を使われるのが心配ならこれを入れる。
- *   入れなければ、下の ALLOWED に並べたサイトからの呼び出しだけを受ける。
+ *   入れなければ、下の ALLOWED に並べたサイトからの呼び出しだけを受ける
+ *   （同じアドレスから呼ぶぶんには、そもそも他所のサイトではないので関係ない）。
  */
 
 /** アプリを置いている場所。ここ以外のサイトからは使わせない */
@@ -85,9 +91,15 @@ function reply(body, status, origin) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
+    const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: cors(origin) });
+    }
+    // 静的ファイルは Cloudflare が先に返すので、ここへ来るのは /tts だけのはず。
+    // 手で貼った Worker では / に POST される作りも残しておく。
+    if (path !== '/tts' && path !== '/') {
+      return reply({ ok: false, error: '知らない道です（POST /tts を使ってください）' }, 404, origin);
     }
     if (request.method !== 'POST') {
       // 人が URL を直接開いたとき用。何なのかが分かるようにしておく

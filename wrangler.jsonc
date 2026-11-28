@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers の設定。
+  // この Worker ひとつで「アプリ（静的ファイル）」と「AI の音声（/tts）」の両方を配る。
+  // リポジトリと繋がっているので、main に push すれば勝手にビルド＆デプロイされる。
+  "name": "pronunciation-book",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2025-04-01",
+
+  // 配る静的ファイルを build.sh で dist/ に集める
+  "build": { "command": "bash build.sh" },
+  "assets": { "directory": "./dist" },
+
+  // AI の音声に使う Workers AI。**これを書いてあるので、画面でバインディングを足す必要はない**
+  "ai": { "binding": "AI" },
+
+  "observability": { "enabled": true }
+}

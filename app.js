@@ -234,15 +234,22 @@
       AI.setEnabled(chk.checked);
       if (!chk.checked) { speechNote("端末の声に戻しました。"); return; }
       AI.wake();
-      if (!AI.ready()) { speechProblem("置き場（Worker）の URL を入れてください。入るまでは端末の声で鳴らします。"); return; }
-      speechNote("AI の音声を使います。はじめの1回だけ作るのに少しかかります。");
+      speechNote(AI.url()
+        ? "AI の音声を使います。はじめの1回だけ作るのに少しかかります。"
+        : "AI の音声を使います（このアドレスの /tts を使います）。はじめの1回だけ作るのに少しかかります。");
     });
     save.addEventListener("click", function () {
-      var ok = AI.setConfig(url.value, room.value);
+      var typed = url.value.trim();
+      if (typed && !/^https?:\/\//i.test(typed)) {
+        speechProblem("URL が違います。https:// から始まる Worker の URL を入れてください。");
+        return;
+      }
+      AI.setConfig(typed, room.value);
       url.value = AI.url();
       room.value = AI.code();
-      if (ok) speechNote("置き場を保存しました。「聞いてみる」で確かめてください。");
-      else speechProblem("URL が違います。https:// から始まる Worker の URL を入れてください。");
+      speechNote(typed
+        ? "置き場を保存しました。「聞いてみる」で確かめてください。"
+        : "URL は空のままにしました。このアドレスの /tts を使います。");
     });
     clear.addEventListener("click", function () {
       if (!confirm("ためた音をぜんぶ消しますか？（また作り直せます）")) return;

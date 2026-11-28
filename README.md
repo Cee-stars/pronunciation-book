@@ -56,7 +56,9 @@ you | ju | 前の n とつながる | ニュ
 | `assets/speech.js` | 読み上げ（瞬間英作文アプリと同じもの） |
 | `assets/audio.js` | 作った音のため場（IndexedDB） |
 | `assets/aivoice.js` | AI の音声（置き場に作らせて鳴らす） |
-| `cloudflare/worker.mjs` | AI の音声を作る置き場（Cloudflare Worker に貼り付けるもの） |
+| `cloudflare/worker.mjs` | AI の音声を作る置き場（`POST /tts`） |
+| `wrangler.jsonc` | Cloudflare Workers の設定（アプリ配信＋AI の音声） |
+| `build.sh` | 配る静的ファイルを `dist/` に集める |
 | `knowledge/YYYY-MM-DD.md` | 発音知識の原文メモ |
 
 `data/seed.js` に書いた知識は常に読み込まれ、ユーザーが登録した知識とマージされる。
@@ -85,17 +87,32 @@ you | ju | 前の n とつながる | ニュ
 
 #### 置き場の作り方
 
-1. Cloudflare → Workers & Pages → Create → Worker を作る（名前は何でもよい）
-2. 「コードの編集」で、このリポジトリの `cloudflare/worker.mjs` の中身をまるごと貼り付けて、保存＋デプロイ
-3. 設定 → バインディング → **Workers AI** を追加し、変数名を **`AI`** にする
-4. 出てきた `https://〇〇.workers.dev` を、アプリの「音声の設定 → AI の音声 → URL」に入れて「置き場を保存」
-5. 「AI の音声を使う」にチェックを入れる
+**Cloudflare Workers にこのリポジトリを繋いでいる場合（いまの構成）は、何もしなくてよい。**
+`wrangler.jsonc` に Workers AI のバインディング（`AI`）と静的ファイルの配り方を書いてあるので、
+`main` に push すれば、ビルドされて
 
-必要なバインディングは Workers AI（`AI`）だけ。D1 もデータベースも要らない。
+- アプリ本体（`index.html` など）
+- AI の音声の口（`POST /tts`）
+
+が**同じアドレス**にデプロイされる。アプリ側の「AI の音声 → URL」は**空のままでよい**
+（空なら、いま開いているアドレスの `/tts` を使う）。画面でコードを貼る必要も、
+バインディングを足す必要もない。
+
+GitHub Pages（`https://cee-stars.github.io/pronunciation-book/`）で開いたときは、
+そちらに `/tts` が無いので、Worker のアドレス（`https://〇〇.workers.dev`）を URL 欄に入れる。
+Worker 側の `ALLOWED` に Pages のアドレスを入れてあるので、そのまま通る。
+
+#### 別の Worker に手で貼る場合
+
+1. Cloudflare → Workers & Pages → Create → Worker を作る（リポジトリとは繋がない）
+2. **Edit Code**（コードの編集）で `cloudflare/worker.mjs` の中身を貼り付けて、保存＋デプロイ
+3. 設定 → バインディング → **Workers AI** を追加し、変数名を **`AI`** にする
+4. 出てきた `https://〇〇.workers.dev` をアプリの URL 欄に入れて「置き場を保存」
+
+リポジトリと繋がっている Worker には **Edit Code が出ない**（コードはリポジトリ側で管理するため）。
 
 合言葉を使いたいときだけ、Worker の 設定 → 変数とシークレット に **`CODE`** を足し、
-同じ文字列をアプリの合言葉欄に入れる。入れなければ、Worker の `ALLOWED` に並べたサイト
-（`https://cee-stars.github.io` とローカルの 8599 番）からの呼び出しだけを受ける。
+同じ文字列をアプリの合言葉欄に入れる。
 
 #### 動き
 
@@ -104,3 +121,4 @@ you | ju | 前の n とつながる | ニュ
 - 置き場が無い・つながらない・枠切れ・音が作れなかったときは、**黙って端末の声に戻る**（理由は設定欄に出る）
 - ためた音の数と大きさは設定欄に出る。「ためた音を消す」で捨てられる（また作り直せる）
 - 設定はこのアプリのもの（`pb:cfUrl` / `pb:cfCode` / `pb:aiVoice`）。ほかのアプリの設定は見に行かない
+- URL 欄が空なら、開いているアドレスの `/tts` に聞きに行く（Worker で配っているときはこれで足りる）

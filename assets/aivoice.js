@@ -40,8 +40,13 @@
 
   function url() { return String(lsGet(LS_URL)).trim().replace(/\/+$/, ''); }
   function code() { return String(lsGet(LS_CODE)).trim(); }
-  /** 要るのは URL だけ。合言葉は置き場が求めたときだけ */
-  function ready() { return /^https?:\/\//i.test(url()); }
+
+  /** 音を作らせに行く先。URL を入れていなければ、**同じアドレスの /tts**（Worker で配っている場合） */
+  function endpoint() { return url() ? url() : '/tts'; }
+  /** 同じアドレスの置き場をあてにしているか（うまくいかなかったときの言い方を変えるため） */
+  function usingSameSite() { return !url(); }
+  /** URL を入れていなくても、同じアドレスに置き場があるかもしれないので試す */
+  function ready() { return true; }
   function enabled() { return lsGet(LS_ON) === '1'; }
 
   function setConfig(u, c) {
@@ -104,7 +109,7 @@
   /** 置き場に音を作らせる。うまくいけば {ok:true, blob}、だめなら {ok:false, message} */
   function fetchClip(text) {
     if (!window.fetch) return Promise.resolve({ ok: false, message: 'この端末では取りに行けません' });
-    return window.fetch(url(), {
+    return window.fetch(endpoint(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       // op と room も入れておく。同じ形で受ける置き場（瞬間英作文のものなど）でもそのまま通る
@@ -114,10 +119,14 @@
       var type = res.headers.get('content-type') || '';
       // うまくいったときだけ音が返る。だめなときは JSON で理由が返る
       if (!res.ok || /json/i.test(type)) {
+        // 置き場からの返事なら理由が入っている。入っていなければ、そもそも置き場が無い
+        var noPlace = usingSameSite()
+          ? 'この場所には置き場がありません。Worker のアドレスで開くか、URL を入れてください'
+          : '置き場が ' + res.status + ' を返しました';
         return res.json().then(function (j) {
-          return { ok: false, message: (j && j.error) || ('置き場が ' + res.status + ' を返しました') };
+          return { ok: false, message: (j && j.error) ? j.error : noPlace };
         }, function () {
-          return { ok: false, message: '置き場が ' + res.status + ' を返しました' };
+          return { ok: false, message: noPlace };
         });
       }
       return res.blob().then(function (b) {
@@ -141,10 +150,6 @@
     if (!clean) return Promise.resolve(false);
     if (!enabled()) return Promise.resolve(false);
     if (!s) return Promise.resolve(false);
-    if (!ready()) {
-      if (opts.onstatus) opts.onstatus('AI の音声には置き場が要ります。Worker の URL を入れてください。いまは端末の声で鳴らします。');
-      return Promise.resolve(false);
-    }
 
     var key = s.keyFor(clean, TAG);
     return s.url(key).then(function (src) {
@@ -196,8 +201,10 @@
   window.PB_AIVOICE = {
     /** この端末で音をしまえるか（しまえないと毎回作り直しになるので使わない） */
     supported: function () { return !!store(); },
-    /** 置き場の URL が入っているか */
+    /** 置き場を試せるか（URL 未設定でも同じアドレスを試す） */
     ready: ready,
+    /** 実際に呼びに行く先 */
+    endpoint: endpoint,
     url: url,
     code: code,
     setConfig: setConfig,
