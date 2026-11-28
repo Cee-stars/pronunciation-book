@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronunciation Book — 崩れた英語の音を聞き取る練習</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Pronunciation Book</h1>
+  <p class="tagline">単語を1つずつ聞き取らない。よく出る「かたまり」を音のまま覚える。</p>
+  <nav class="tabs">
+    <button class="tab" data-view="practice">練習</button>
+    <button class="tab" data-view="list">知識一覧</button>
+    <button class="tab" data-view="add">知識を登録</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== 練習 ===== -->
+  <section id="view-practice" class="view">
+    <div class="session-head">
+      <div>
+        <h2 id="session-title">今日覚える知識</h2>
+        <p id="session-sub" class="muted"></p>
+      </div>
+      <label class="date-pick">
+        <span>日付</span>
+        <select id="date-select"></select>
+      </label>
+    </div>
+
+    <div id="rules-box" class="card rules collapsed">
+      <button id="rules-toggle" class="rules-toggle" type="button">この日の共通ルール <span class="chev">▾</span></button>
+      <div id="rules-body"></div>
+    </div>
+
+    <div id="progress-bar" class="progress"></div>
+
+    <div id="practice-card" class="card practice"></div>
+
+    <div id="session-done" class="card done hidden">
+      <h3>この日の練習は終わりです</h3>
+      <p class="muted">同じ日をもう一度回すか、別の日付を選んでください。崩れた音は「言えるようになると聞き取れる」ので、翌日にもう一度ステップ4だけやるのが効きます。</p>
+      <button id="restart" class="primary">もう一度この日を練習する</button>
+    </div>
+  </section>
+
+  <!-- ===== 一覧 ===== -->
+  <section id="view-list" class="view hidden">
+    <div class="session-head">
+      <h2>知識一覧</h2>
+      <div class="row">
+        <button id="export" class="ghost">JSONで書き出す</button>
+        <label class="ghost file-label">JSONを読み込む<input id="import" type="file" accept="application/json" hidden></label>
+      </div>
+    </div>
+    <div id="list-body"></div>
+  </section>
+
+  <!-- ===== 登録 ===== -->
+  <section id="view-add" class="view hidden">
+    <h2>知識を登録</h2>
+    <p class="muted">登録日を付けて保存します。その日に登録した知識が「今日覚える知識」として出題されます。</p>
+    <form id="add-form" class="card form">
+      <label>登録日
+        <input name="date" type="date" required>
+      </label>
+      <label>英文
+        <input name="english" type="text" placeholder="and you ask them like" required>
+      </label>
+      <label>崩れた発音（発音記号）
+        <input name="ipa" type="text" placeholder="ənjuˈæs(k)təmaɪk" required>
+      </label>
+      <label>聞こえ方（カタカナ）
+        <input name="kana" type="text" placeholder="エンニュラスタマイク">
+      </label>
+      <label>空耳の例（任意）
+        <input name="mishearing" type="text" placeholder="anyou last a mike">
+      </label>
+      <label>単語ごとの変化（1行に1語、<code>単語 | 発音 | 変化 | 聞こえ方</code>）
+        <textarea name="words" rows="6" placeholder="and | ən | d が消える | エン
+you | ju | 前の n とつながる | ニュ"></textarea>
+      </label>
+      <label>はっきり残る音（カンマ区切り）
+        <input name="keep" type="text" placeholder="you, ask の [æs], like の [aɪk]">
+      </label>
+      <label>補足メモ（1行に1つ）
+        <textarea name="notes" rows="3"></textarea>
+      </label>
+      <label>この日の共通ルール（1行に1つ・同じ日付の知識で共有されます）
+        <textarea name="rules" rows="3" placeholder="and → [ən]：a は [ə] になり、d が消える"></textarea>
+      </label>
+      <div class="row">
+        <button type="submit" class="primary">保存する</button>
+        <span id="add-msg" class="muted"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p class="muted small">音声はブラウザの読み上げ機能（Web Speech API）です。実際のネイティブの崩れ方とは差があるので、発音記号とカタカナを主役に、音声は補助として使ってください。</p>
+</footer>
+
+<script src="data/seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
