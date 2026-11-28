@@ -117,6 +117,13 @@ main{max-width:34rem;margin:0 auto;padding:0 .9rem 4rem}
 .mouth svg{flex:0 0 auto}
 .mouth .cap{font-size:.9rem;line-height:1.9}
 
+/* 道しるべ（国によるちがいへの一行） */
+.cross{
+  font-size:.85rem;line-height:1.9;color:var(--ink-soft);
+  border-left:3px solid var(--line);padding-left:.7rem;margin:-.4rem 0 1.2rem;
+}
+.cross::before{content:"→ ";color:var(--red)}
+
 /* 教える三行 */
 .teach{border:2px solid var(--red);border-radius:14px;padding:1rem 1.1rem;margin:1.3rem 0;background:#fff}
 .teach .label{color:var(--red);font-size:.85rem;font-weight:700;display:block;margin-bottom:.6rem}
@@ -167,3 +174,11 @@ select,input{
 #voice-status.bad{color:#b4542c}
 
 @media (min-width:600px){ body{font-size:20px} .paper{padding:2rem 2rem 2.2rem} }
+
+/* 声に出す（採点はしない。3回言ったら終わり） */
+.aloud{
+  background:#fff;border:2px dashed var(--red);border-radius:12px;
+  padding:.8rem 1rem;margin:1.2rem 0;font-size:1.05rem;line-height:1.9;
+}
+.aloud .label{display:block;font-size:.75rem;color:var(--red);font-weight:700;margin-bottom:.2rem}
+.box.line{background:#fff;border:2px solid var(--green);font-size:1.05rem;line-height:1.9}

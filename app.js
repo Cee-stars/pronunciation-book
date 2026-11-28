@@ -155,6 +155,33 @@
       return g;
     }
 
+    if (b.t === "aloud") {
+      var a = el("div", "aloud");
+      a.appendChild(el("span", "label", "声に出す"));
+      a.appendChild(el("span", null, b.text));
+      return a;
+    }
+
+    if (b.t === "line") {
+      var ln = el("div", "box line");
+      ln.appendChild(el("span", null, b.text));
+      return ln;
+    }
+
+    if (b.t === "listen") {
+      var ls = el("div", "kana-block");
+      if (b.text) ls.appendChild(el("p", null, b.text));
+      ls.appendChild(el("div", "en", b.en));
+      ls.appendChild(speakButton(b.en));
+      return ls;
+    }
+
+    if (b.t === "cross") {
+      var c = el("div", "cross");
+      c.appendChild(el("span", null, b.text));
+      return c;
+    }
+
     if (b.t === "mouth") {
       var m = el("div", "mouth");
       m.appendChild(mouthSvg(b.shape));
@@ -199,6 +226,14 @@
 
   var pages = [];      // 全ページを1列に並べたもの
   var at = 0;
+
+  /** もくじに出す名前。ページの見出しをそのまま使う（別の名前を持たせない） */
+  function headingOf(pg) {
+    for (var i = 0; i < pg.blocks.length; i++) {
+      if (pg.blocks[i].t === "h") return pg.blocks[i].text;
+    }
+    return pg.title || "";
+  }
 
   function flatten() {
     pages = [];
@@ -253,7 +288,7 @@
         var i = n++;
         var b = btn("", null, function () { openPage(i); });
         b.appendChild(el("span", "no", String(i + 1)));
-        b.appendChild(el("span", null, pg.title));
+        b.appendChild(el("span", null, headingOf(pg)));
         if (i === here) b.classList.add("here");
         toc.appendChild(b);
       });
