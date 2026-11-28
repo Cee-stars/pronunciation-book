@@ -53,16 +53,27 @@
           <legend class="small">AI の音声</legend>
           <label class="check"><input type="checkbox" id="opt-ai-voice"> 端末の声ではなく、置き場（Cloudflare）で作った音を使う</label>
           <p class="small muted">
-            瞬間英作文アプリと<strong>同じ置き場・同じ音のため場</strong>を使います。同じ文は2度作らせないので、
-            2回目からはすぐ鳴り、オフラインでも鳴ります。置き場が無い・つながらない・枠切れのときは端末の声に戻ります。
+            Cloudflare に置き場（Worker）を1つ作ると、端末の声より自然な音で鳴らせます。
+            作った音は端末にためるので、同じ文は2度作らせません（2回目からはすぐ鳴り、オフラインでも鳴ります）。
+            置き場が無い・つながらない・枠切れのときは、黙って端末の声に戻ります。
           </p>
           <label class="field-row"><span>URL</span><input id="cf-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://〇〇.workers.dev"></label>
-          <label class="field-row"><span>合言葉</span><input id="cf-room" type="text" autocomplete="off" spellcheck="false" placeholder="英小文字・数字・ハイフンで16文字以上"></label>
+          <label class="field-row"><span>合言葉</span><input id="cf-room" type="text" autocomplete="off" spellcheck="false" placeholder="（任意）置き場に CODE を入れたときだけ"></label>
           <div class="row">
             <button id="cf-save" class="ghost" type="button">置き場を保存</button>
             <span id="cf-usage" class="small muted"></span>
             <button id="cf-clear" class="tiny" type="button">ためた音を消す</button>
           </div>
+          <details class="dialog-details">
+            <summary class="small">置き場（Worker）の作り方</summary>
+            <ol class="small muted">
+              <li>Cloudflare → Workers &amp; Pages → Create → Worker を作る（名前は何でもよい）。</li>
+              <li>「コードの編集」で、このアプリの <code>cloudflare/worker.mjs</code> の中身をまるごと貼り付けて、保存＋デプロイ。</li>
+              <li>設定 → バインディング → <strong>Workers AI</strong> を追加し、変数名を <code>AI</code> にする。</li>
+              <li>出てきた <code>https://〇〇.workers.dev</code> を上の URL 欄に入れて「置き場を保存」。</li>
+              <li>合言葉を使いたいときだけ、Worker の変数に <code>CODE</code> を足して、同じ文字列を上の合言葉欄に入れる。</li>
+            </ol>
+          </details>
         </fieldset>
         <details class="dialog-details">
           <summary class="small">もっと良い声にしたいとき</summary>

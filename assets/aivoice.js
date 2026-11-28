@@ -1,14 +1,11 @@
 /* AI の音声（Cloudflare Workers AI で作った音を鳴らす）
  *
- * 瞬間英作文アプリ（Cee-stars/sunkan-333）の仕組みをそのまま持ってきたもの。
- * 置き場（Cloudflare Worker）に音を作らせて、**端末（IndexedDB）にしまう**。
- * 同じ文は 2 度作らせないので、2 回目からはすぐ鳴るし、オフラインでも鳴るし、無料枠も減らない。
+ * 置き場（Cloudflare Worker。このリポジトリの cloudflare/worker.mjs）に音を作らせて、
+ * **端末（IndexedDB）にしまう**。同じ文は 2 度作らせないので、2 回目からはすぐ鳴るし、
+ * オフラインでも鳴るし、無料枠も減らない。
  *
- *  - 置き場の URL と合言葉は、**瞬間英作文と同じ localStorage の鍵**（sunkan:sync:cfUrl /
- *    sunkan:sync:cfRoom）に入れる。同じオリジン（cee-stars.github.io）に置いてあるので、
- *    向こうで同期の設定をしてあれば、こちらは何も入れなくても鳴る。
- *  - しまう場所も鍵の作り方も向こうと同じ（duo-audio / keyFor(text,'ai')）。
- *    向こうで作った文はこちらでは作り直さない。
+ *  - このアプリだけで完結する。**設定はこのアプリのもの**（pb:cfUrl / pb:cfCode / pb:aiVoice）。
+ *    要るのは置き場の URL ひとつだけ。合言葉は、置き場に CODE を入れたときだけ要る。
  *  - 置き場が無い・つながらない・枠切れのときは **黙って端末の声に戻る**（speak は false を返す）。
  *  - iOS は「タップの中で play() した <audio>」でないと、あとから src を替えて鳴らせない。
  *    だから要素は 1 つだけ使い回し、最初のタップで無音を流して解錠しておく。
@@ -16,12 +13,11 @@
 (function () {
   'use strict';
 
-  var LS_URL = 'sunkan:sync:cfUrl';    // 瞬間英作文と共通
-  var LS_ROOM = 'sunkan:sync:cfRoom';  // 瞬間英作文と共通
-  var LS_ON = 'pb:aiVoice';            // 入／切はこのアプリのもの（向こうの設定は触らない）
+  var LS_URL = 'pb:cfUrl';     // 置き場の URL
+  var LS_CODE = 'pb:cfCode';   // 合言葉（置き場に CODE を入れたときだけ要る）
+  var LS_ON = 'pb:aiVoice';    // AI の音声を使うか
 
-  var ROOM_OK = /^[a-z0-9-]{16,64}$/;
-  var TAG = 'ai';                      // 鍵に混ぜる印。向こうとそろえる
+  var TAG = 'ai';              // 鍵に混ぜる印
   var MAX_CHARS = 400;                 // 置き場の上限と同じ
   var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';
 
@@ -43,13 +39,14 @@
   }
 
   function url() { return String(lsGet(LS_URL)).trim().replace(/\/+$/, ''); }
-  function room() { return String(lsGet(LS_ROOM)).trim().toLowerCase(); }
-  function ready() { return !!(url() && ROOM_OK.test(room())); }
+  function code() { return String(lsGet(LS_CODE)).trim(); }
+  /** 要るのは URL だけ。合言葉は置き場が求めたときだけ */
+  function ready() { return /^https?:\/\//i.test(url()); }
   function enabled() { return lsGet(LS_ON) === '1'; }
 
-  function setConfig(u, r) {
+  function setConfig(u, c) {
     lsSet(LS_URL, String(u || '').trim().replace(/\/+$/, ''));
-    lsSet(LS_ROOM, String(r || '').trim().toLowerCase());
+    lsSet(LS_CODE, String(c || '').trim());
     return ready();
   }
 
@@ -110,7 +107,8 @@
     return window.fetch(url(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ op: 'tts', room: room(), text: text }),
+      // op と room も入れておく。同じ形で受ける置き場（瞬間英作文のものなど）でもそのまま通る
+      body: JSON.stringify({ op: 'tts', text: text, code: code(), room: code() }),
       cache: 'no-store'
     }).then(function (res) {
       var type = res.headers.get('content-type') || '';
@@ -144,7 +142,7 @@
     if (!enabled()) return Promise.resolve(false);
     if (!s) return Promise.resolve(false);
     if (!ready()) {
-      if (opts.onstatus) opts.onstatus('AI の音声には置き場が要ります。URL と合言葉を入れてください。いまは端末の声で鳴らします。');
+      if (opts.onstatus) opts.onstatus('AI の音声には置き場が要ります。Worker の URL を入れてください。いまは端末の声で鳴らします。');
       return Promise.resolve(false);
     }
 
@@ -198,10 +196,10 @@
   window.PB_AIVOICE = {
     /** この端末で音をしまえるか（しまえないと毎回作り直しになるので使わない） */
     supported: function () { return !!store(); },
-    /** 置き場の URL と合言葉が入っているか */
+    /** 置き場の URL が入っているか */
     ready: ready,
     url: url,
-    room: room,
+    code: code,
     setConfig: setConfig,
     enabled: enabled,
     setEnabled: setEnabled,

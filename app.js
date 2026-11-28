@@ -227,22 +227,22 @@
     refreshAiUsage = showUsage;   // 音が増えたら呼ばれる
     chk.checked = AI.enabled();
     url.value = AI.url();
-    room.value = AI.room();
+    room.value = AI.code();
     showUsage();
 
     chk.addEventListener("change", function () {
       AI.setEnabled(chk.checked);
       if (!chk.checked) { speechNote("端末の声に戻しました。"); return; }
       AI.wake();
-      if (!AI.ready()) { speechProblem("置き場の URL と合言葉を入れてください。入るまでは端末の声で鳴らします。"); return; }
+      if (!AI.ready()) { speechProblem("置き場（Worker）の URL を入れてください。入るまでは端末の声で鳴らします。"); return; }
       speechNote("AI の音声を使います。はじめの1回だけ作るのに少しかかります。");
     });
     save.addEventListener("click", function () {
       var ok = AI.setConfig(url.value, room.value);
       url.value = AI.url();
-      room.value = AI.room();
-      if (ok) speechNote("置き場を保存しました。瞬間英作文アプリとも共通の設定です。");
-      else speechProblem("合言葉は英小文字・数字・ハイフンで16文字以上です。URL も確かめてください。");
+      room.value = AI.code();
+      if (ok) speechNote("置き場を保存しました。「聞いてみる」で確かめてください。");
+      else speechProblem("URL が違います。https:// から始まる Worker の URL を入れてください。");
     });
     clear.addEventListener("click", function () {
       if (!confirm("ためた音をぜんぶ消しますか？（また作り直せます）")) return;

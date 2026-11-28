@@ -54,8 +54,9 @@ you | ju | 前の n とつながる | ニュ
 | `app.js` | 練習の進行・保存・音声再生 |
 | `data/seed.js` | 初期登録の発音知識（登録日ごと） |
 | `assets/speech.js` | 読み上げ（瞬間英作文アプリと同じもの） |
-| `assets/audio.js` | 作った音のため場・IndexedDB（瞬間英作文アプリと同じもの） |
+| `assets/audio.js` | 作った音のため場（IndexedDB） |
 | `assets/aivoice.js` | AI の音声（置き場に作らせて鳴らす） |
+| `cloudflare/worker.mjs` | AI の音声を作る置き場（Cloudflare Worker に貼り付けるもの） |
 | `knowledge/YYYY-MM-DD.md` | 発音知識の原文メモ |
 
 `data/seed.js` に書いた知識は常に読み込まれ、ユーザーが登録した知識とマージされる。
@@ -79,18 +80,27 @@ you | ju | 前の n とつながる | ニュ
 
 ### AI の音声
 
-「音声の設定」で入れると、端末の声ではなく **Cloudflare Workers AI で作った音**を鳴らす。
-瞬間英作文アプリ（`Cee-stars/sunkan-333`）と同じ置き場・同じため場を使う。
+端末の声の代わりに、**Cloudflare Workers AI で作った音**を鳴らせる。
+置き場（Worker）を1つ作れば、このアプリだけで完結する。
 
-- 置き場は向こうの `cloudflare/worker.mjs` をそのまま使う（`op: 'tts'`）。**Worker 側の変更は要らない**。
-  Worker の `ALLOWED` に `https://cee-stars.github.io` が入っていて、このアプリも同じオリジンに置かれるため。
-- 置き場の URL と合言葉は、瞬間英作文と**同じ localStorage の鍵**（`sunkan:sync:cfUrl` / `sunkan:sync:cfRoom`）に入れる。
-  向こうで同期の設定をしてあれば、こちらは入力なしで鳴る。どちらかで保存すれば両方に効く。
-- 作った音は IndexedDB（`duo-audio`）にためる。鍵の作り方も向こうと同じ（`keyFor(text, 'ai')`）なので、
-  **同じ文は2度作らせない**。向こうで作った文はこちらでは作り直さないし、その逆も同じ。
-- 置き場が無い・つながらない・枠切れ・音が作れなかったときは、**黙って端末の声に戻る**（理由は設定欄に出る）。
-- 「ゆっくり」は `playbackRate` で遅くする（同じ音を使い回すので作り直しは起きない）。
-- AI の音声の入／切だけはこのアプリのもの（`pb:aiVoice`）。向こうの設定は触らない。
+#### 置き場の作り方
 
-Worker 側に必要なのは D1（変数名 `DB`）と Workers AI（変数名 `AI`）のバインディング。
-詳しくは瞬間英作文アプリの `cloudflare/worker.mjs` の冒頭を見る。
+1. Cloudflare → Workers & Pages → Create → Worker を作る（名前は何でもよい）
+2. 「コードの編集」で、このリポジトリの `cloudflare/worker.mjs` の中身をまるごと貼り付けて、保存＋デプロイ
+3. 設定 → バインディング → **Workers AI** を追加し、変数名を **`AI`** にする
+4. 出てきた `https://〇〇.workers.dev` を、アプリの「音声の設定 → AI の音声 → URL」に入れて「置き場を保存」
+5. 「AI の音声を使う」にチェックを入れる
+
+必要なバインディングは Workers AI（`AI`）だけ。D1 もデータベースも要らない。
+
+合言葉を使いたいときだけ、Worker の 設定 → 変数とシークレット に **`CODE`** を足し、
+同じ文字列をアプリの合言葉欄に入れる。入れなければ、Worker の `ALLOWED` に並べたサイト
+（`https://cee-stars.github.io` とローカルの 8599 番）からの呼び出しだけを受ける。
+
+#### 動き
+
+- 作った音は IndexedDB にためる。**同じ文は2度作らせない**ので、2回目からはすぐ鳴り、オフラインでも鳴り、無料枠も減らない
+- 「ゆっくり」は `playbackRate` で遅くする（同じ音を使い回すので作り直しは起きない）
+- 置き場が無い・つながらない・枠切れ・音が作れなかったときは、**黙って端末の声に戻る**（理由は設定欄に出る）
+- ためた音の数と大きさは設定欄に出る。「ためた音を消す」で捨てられる（また作り直せる）
+- 設定はこのアプリのもの（`pb:cfUrl` / `pb:cfCode` / `pb:aiVoice`）。ほかのアプリの設定は見に行かない
