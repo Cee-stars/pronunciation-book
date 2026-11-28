@@ -36,6 +36,33 @@
       <div id="rules-body"></div>
     </div>
 
+
+    <div id="voice-box" class="card rules collapsed">
+      <button id="voice-toggle" class="rules-toggle" type="button">音声の設定 <span class="chev">▾</span></button>
+      <div id="voice-body">
+        <p class="small muted">
+          英語だけを読み上げます。入っている声は端末ごとに違うので、この設定は<strong>この端末だけ</strong>のものです。
+          何も選ばなければ、入っている中でいちばん良い声を自動で選びます（一覧も良いと思われる順）。
+        </p>
+        <label class="field-row"><span>声</span><select id="voice-select"></select></label>
+        <div class="row">
+          <button id="voice-test" class="ghost" type="button">聞いてみる</button>
+          <span id="voice-status" class="small muted" role="status" aria-live="polite"></span>
+        </div>
+        <details class="dialog-details">
+          <summary class="small">もっと良い声にしたいとき</summary>
+          <p class="small muted">声の良さは端末に入っている声で決まります。無料で、ぐっと良くなります。</p>
+          <ol class="small muted">
+            <li><strong>iPhone</strong>：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 →
+              「拡張」「プレミアム」と付いたもの（Ava・Samantha など）をダウンロード。</li>
+            <li><strong>Mac</strong>：システム設定 → アクセシビリティ → 読み上げコンテンツ → システムの声 →
+              「英語（アメリカ）」の拡張・プレミアムを追加。</li>
+            <li>落としたら、ここでその声を選び、「聞いてみる」で確かめてください。</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
     <div id="progress-bar" class="progress"></div>
 
     <div id="practice-card" class="card practice"></div>
@@ -101,9 +128,10 @@ you | ju | 前の n とつながる | ニュ"></textarea>
 </main>
 
 <footer>
-  <p class="muted small">音声はブラウザの読み上げ機能（Web Speech API）です。実際のネイティブの崩れ方とは差があるので、発音記号とカタカナを主役に、音声は補助として使ってください。</p>
+  <p class="muted small">音声は瞬間英作文アプリと同じ読み上げ（Web Speech API・英語のみ）です。合成音声なので実際のネイティブの崩れ方とは差があります。発音記号とカタカナを主役に、音声は補助として使ってください。</p>
 </footer>
 
+<script src="assets/speech.js"></script>
 <script src="data/seed.js"></script>
 <script src="app.js"></script>
 </body>

@@ -82,28 +82,50 @@
     write(PROG, p);
   }
 
-  /* ---------- speech ---------- */
+  /* ---------- speech ----------
+     読み上げは瞬間英作文アプリと同じ assets/speech.js（window.SUNKAN_SPEECH）に任せる。
+     声の選び方・iOS の解錠・途中で止まる端末の面倒はぜんぶ向こうに入っている。
+     ここで渡すのは**英語だけ**。日本語は混ざっても落として読ませない。 */
 
-  var voice = null;
-  function pickVoice() {
-    if (!window.speechSynthesis) return;
-    var vs = speechSynthesis.getVoices() || [];
-    voice = vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0] ||
-            vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
-  }
-  if (window.speechSynthesis) {
-    pickVoice();
-    speechSynthesis.onvoiceschanged = pickVoice;
+  var SP = window.SUNKAN_SPEECH || null;
+
+  /** 英語以外（かな・漢字・全角記号）を落とす。知識に日本語が混ざっても英語だけ鳴らすため */
+  function englishOnly(text) {
+    return String(text == null ? "" : text)
+      .replace(/[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
-  function say(text, rate) {
-    if (!window.speechSynthesis) { alert("このブラウザは音声読み上げに対応していません。発音記号とカタカナで練習してください。"); return; }
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = rate;
-    if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
+  function speechProblem(msg) {
+    var box = $("#voice-status");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.add("bad");
+  }
+
+  function say(text, rate, onend) {
+    var clean = englishOnly(text);
+    if (!clean) return;
+    if (!SP || !SP.supported()) {
+      speechProblem("この端末では読み上げが使えません。発音記号とカタカナで練習してください。");
+      return;
+    }
+    var box = $("#voice-status");
+    if (box) { box.textContent = ""; box.classList.remove("bad"); }
+    SP.speak(clean, {
+      lang: "en-US",
+      rate: rate,
+      onend: typeof onend === "function" ? onend : null,
+      onerror: function (info) { speechProblem(info && info.message ? info.message : "音が出ませんでした。"); }
+    });
+  }
+
+  /** 瞬間英作文と同じく、普通 → 普通 → ゆっくり を鳴り終わりでつなぐ（重ならない） */
+  function sayThrice(text) {
+    say(text, 1, function () {
+      say(text, 1, function () { say(text, 0.75); });
+    });
   }
 
   function audioRow(text, opts) {
@@ -111,13 +133,49 @@
     wrap.appendChild(btn("▶ 再生", "audio", function () { say(text, 1); }));
     wrap.appendChild(btn("▶ ゆっくり", "audio", function () { say(text, 0.6); }));
     if (opts && opts.loop) {
-      wrap.appendChild(btn("▶▶ 3回続けて", "audio", function () {
-        say(text, 1);
-        setTimeout(function () { say(text, 1); }, 1600);
-        setTimeout(function () { say(text, 0.75); }, 3400);
-      }));
+      wrap.appendChild(btn("▶▶ 3回続けて", "audio", function () { sayThrice(text); }));
     }
     return wrap;
+  }
+
+  /** 声の一覧。端末によっては遅れて届くので、届いたら並べ直す */
+  function setupVoicePicker() {
+    var sel = $("#voice-select"), status = $("#voice-status");
+    if (!sel) return;
+    if (!SP || !SP.supported()) {
+      sel.disabled = true;
+      speechProblem("この端末では読み上げが使えません。");
+      return;
+    }
+    function fill() {
+      var list = SP.voices();
+      var chosen = SP.chosenVoice();
+      sel.innerHTML = "";
+      var auto = el("option", null, "おまかせ（自動で良い声を選ぶ）" + (SP.voiceName() ? "：" + SP.voiceName() : ""));
+      auto.value = "";
+      sel.appendChild(auto);
+      list.forEach(function (v) {
+        var o = el("option", null, v.name + "（" + v.lang + "）");
+        o.value = v.id;
+        sel.appendChild(o);
+      });
+      sel.value = chosen || "";
+      if (!list.length && status) status.textContent = "英語の声が見つかりません。端末の設定から英語の声を追加してください。";
+    }
+    fill();
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (SP.ready() || tries > 10) { fill(); clearInterval(timer); }
+    }, 400);
+    sel.addEventListener("change", function () {
+      SP.setVoice(sel.value);
+      fill();
+      say("How much does this cost?", 1);
+    });
+    var test = $("#voice-test");
+    if (test) test.addEventListener("click", function () { say("How much does this cost?", 1); });
+    SP.onProblem(function (info) { speechProblem(info && info.message ? info.message : "音が出ませんでした。"); });
   }
 
   /* ---------- dom helpers ---------- */
@@ -535,9 +593,11 @@
     t.addEventListener("click", function () { showView(t.dataset.view); });
   });
   $("#rules-toggle").addEventListener("click", function () { $("#rules-box").classList.toggle("collapsed"); });
+  $("#voice-toggle").addEventListener("click", function () { $("#voice-box").classList.toggle("collapsed"); });
   $("#restart").addEventListener("click", function () { startSession(session.date); });
 
   initDates();
+  setupVoicePicker();
   setupAddForm();
   setupIO();
   showView("practice");
