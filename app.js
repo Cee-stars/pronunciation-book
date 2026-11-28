@@ -88,6 +88,8 @@
      ここで渡すのは**英語だけ**。日本語は混ざっても落として読ませない。 */
 
   var SP = window.SUNKAN_SPEECH || null;
+  var AI = window.PB_AIVOICE || null;
+  var refreshAiUsage = function () {};   // 設定を開いたときに差し替わる
 
   /** 英語以外（かな・漢字・全角記号）を落とす。知識に日本語が混ざっても英語だけ鳴らすため */
   function englishOnly(text) {
@@ -104,21 +106,50 @@
     box.classList.add("bad");
   }
 
-  function say(text, rate, onend) {
-    var clean = englishOnly(text);
-    if (!clean) return;
+  function speechNote(msg) {
+    var box = $("#voice-status");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.remove("bad");
+  }
+
+  /** 端末の声で鳴らす */
+  function deviceSay(clean, rate, onend) {
     if (!SP || !SP.supported()) {
       speechProblem("この端末では読み上げが使えません。発音記号とカタカナで練習してください。");
       return;
     }
-    var box = $("#voice-status");
-    if (box) { box.textContent = ""; box.classList.remove("bad"); }
     SP.speak(clean, {
       lang: "en-US",
       rate: rate,
       onend: typeof onend === "function" ? onend : null,
       onerror: function (info) { speechProblem(info && info.message ? info.message : "音が出ませんでした。"); }
     });
+  }
+
+  /**
+   * 英語を鳴らす。AI の音声が入っていればそちらを先に試し、
+   * 鳴らせなかったときだけ端末の声に戻す（瞬間英作文と同じ戻り方）。
+   */
+  function say(text, rate, onend) {
+    var clean = englishOnly(text);
+    if (!clean) return;
+    var box = $("#voice-status");
+    if (box) { box.textContent = ""; box.classList.remove("bad"); }
+
+    if (AI && AI.enabled() && AI.supported()) {
+      if (SP && SP.supported()) SP.cancel();   // 二重に鳴らさない
+      AI.wake();
+      AI.speak(clean, rate, {
+        onend: onend,
+        onstatus: function (msg) { speechNote(msg); refreshAiUsage(); }
+      }).then(function (played) {
+        if (!played) deviceSay(clean, rate, onend);
+      }, function () { deviceSay(clean, rate, onend); });
+      return;
+    }
+    if (AI) AI.stop();
+    deviceSay(clean, rate, onend);
   }
 
   /** 瞬間英作文と同じく、普通 → 普通 → ゆっくり を鳴り終わりでつなぐ（重ならない） */
@@ -176,6 +207,47 @@
     var test = $("#voice-test");
     if (test) test.addEventListener("click", function () { say("How much does this cost?", 1); });
     SP.onProblem(function (info) { speechProblem(info && info.message ? info.message : "音が出ませんでした。"); });
+  }
+
+  /** AI の音声（置き場で作った音）の設定 */
+  function setupAiVoice() {
+    var chk = $("#opt-ai-voice"), url = $("#cf-url"), room = $("#cf-room"),
+        save = $("#cf-save"), clear = $("#cf-clear"), usage = $("#cf-usage");
+    if (!chk) return;
+    if (!AI || !AI.supported()) {
+      chk.disabled = true;
+      if (usage) usage.textContent = "この端末では音をためられないので使えません。";
+      return;
+    }
+    function showUsage() {
+      AI.usage().then(function (u) {
+        usage.textContent = "ためた音：" + u.count + "個 / " + AI.humanBytes(u.bytes);
+      });
+    }
+    refreshAiUsage = showUsage;   // 音が増えたら呼ばれる
+    chk.checked = AI.enabled();
+    url.value = AI.url();
+    room.value = AI.room();
+    showUsage();
+
+    chk.addEventListener("change", function () {
+      AI.setEnabled(chk.checked);
+      if (!chk.checked) { speechNote("端末の声に戻しました。"); return; }
+      AI.wake();
+      if (!AI.ready()) { speechProblem("置き場の URL と合言葉を入れてください。入るまでは端末の声で鳴らします。"); return; }
+      speechNote("AI の音声を使います。はじめの1回だけ作るのに少しかかります。");
+    });
+    save.addEventListener("click", function () {
+      var ok = AI.setConfig(url.value, room.value);
+      url.value = AI.url();
+      room.value = AI.room();
+      if (ok) speechNote("置き場を保存しました。瞬間英作文アプリとも共通の設定です。");
+      else speechProblem("合言葉は英小文字・数字・ハイフンで16文字以上です。URL も確かめてください。");
+    });
+    clear.addEventListener("click", function () {
+      if (!confirm("ためた音をぜんぶ消しますか？（また作り直せます）")) return;
+      AI.clear().then(function () { showUsage(); speechNote("ためた音を消しました。"); });
+    });
   }
 
   /* ---------- dom helpers ---------- */
@@ -598,6 +670,7 @@
 
   initDates();
   setupVoicePicker();
+  setupAiVoice();
   setupAddForm();
   setupIO();
   showView("practice");

@@ -10,10 +10,12 @@
 ローカルで開く:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8599
 ```
 
-そのあとブラウザで `http://localhost:8000` を開く。
+そのあとブラウザで `http://localhost:8599` を開く。
+ポートを 8599 にしているのは、AI の音声の置き場（Cloudflare Worker）が
+`localhost:8599` と `127.0.0.1:8599` からの呼び出しだけを許しているため。
 
 GitHub Pages で公開する場合は、リポジトリの Settings → Pages で
 ブランチのルート（`/`）を指定すればそのまま動く。
@@ -52,6 +54,8 @@ you | ju | 前の n とつながる | ニュ
 | `app.js` | 練習の進行・保存・音声再生 |
 | `data/seed.js` | 初期登録の発音知識（登録日ごと） |
 | `assets/speech.js` | 読み上げ（瞬間英作文アプリと同じもの） |
+| `assets/audio.js` | 作った音のため場・IndexedDB（瞬間英作文アプリと同じもの） |
+| `assets/aivoice.js` | AI の音声（置き場に作らせて鳴らす） |
 | `knowledge/YYYY-MM-DD.md` | 発音知識の原文メモ |
 
 `data/seed.js` に書いた知識は常に読み込まれ、ユーザーが登録した知識とマージされる。
@@ -73,7 +77,20 @@ you | ju | 前の n とつながる | ニュ
 
 `assets/speech.js` を直すときは瞬間英作文側と一緒に直すこと。
 
-### AI の音声について
+### AI の音声
 
-瞬間英作文アプリには、Cloudflare Workers AI で音を作って端末にためる「AI の音声」もある。
-こちらには入れていない（Worker の URL と合言葉の設定が要るため）。必要なら移植できる。
+「音声の設定」で入れると、端末の声ではなく **Cloudflare Workers AI で作った音**を鳴らす。
+瞬間英作文アプリ（`Cee-stars/sunkan-333`）と同じ置き場・同じため場を使う。
+
+- 置き場は向こうの `cloudflare/worker.mjs` をそのまま使う（`op: 'tts'`）。**Worker 側の変更は要らない**。
+  Worker の `ALLOWED` に `https://cee-stars.github.io` が入っていて、このアプリも同じオリジンに置かれるため。
+- 置き場の URL と合言葉は、瞬間英作文と**同じ localStorage の鍵**（`sunkan:sync:cfUrl` / `sunkan:sync:cfRoom`）に入れる。
+  向こうで同期の設定をしてあれば、こちらは入力なしで鳴る。どちらかで保存すれば両方に効く。
+- 作った音は IndexedDB（`duo-audio`）にためる。鍵の作り方も向こうと同じ（`keyFor(text, 'ai')`）なので、
+  **同じ文は2度作らせない**。向こうで作った文はこちらでは作り直さないし、その逆も同じ。
+- 置き場が無い・つながらない・枠切れ・音が作れなかったときは、**黙って端末の声に戻る**（理由は設定欄に出る）。
+- 「ゆっくり」は `playbackRate` で遅くする（同じ音を使い回すので作り直しは起きない）。
+- AI の音声の入／切だけはこのアプリのもの（`pb:aiVoice`）。向こうの設定は触らない。
+
+Worker 側に必要なのは D1（変数名 `DB`）と Workers AI（変数名 `AI`）のバインディング。
+詳しくは瞬間英作文アプリの `cloudflare/worker.mjs` の冒頭を見る。

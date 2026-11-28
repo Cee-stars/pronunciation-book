@@ -49,6 +49,21 @@
           <button id="voice-test" class="ghost" type="button">聞いてみる</button>
           <span id="voice-status" class="small muted" role="status" aria-live="polite"></span>
         </div>
+        <fieldset class="field-group">
+          <legend class="small">AI の音声</legend>
+          <label class="check"><input type="checkbox" id="opt-ai-voice"> 端末の声ではなく、置き場（Cloudflare）で作った音を使う</label>
+          <p class="small muted">
+            瞬間英作文アプリと<strong>同じ置き場・同じ音のため場</strong>を使います。同じ文は2度作らせないので、
+            2回目からはすぐ鳴り、オフラインでも鳴ります。置き場が無い・つながらない・枠切れのときは端末の声に戻ります。
+          </p>
+          <label class="field-row"><span>URL</span><input id="cf-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://〇〇.workers.dev"></label>
+          <label class="field-row"><span>合言葉</span><input id="cf-room" type="text" autocomplete="off" spellcheck="false" placeholder="英小文字・数字・ハイフンで16文字以上"></label>
+          <div class="row">
+            <button id="cf-save" class="ghost" type="button">置き場を保存</button>
+            <span id="cf-usage" class="small muted"></span>
+            <button id="cf-clear" class="tiny" type="button">ためた音を消す</button>
+          </div>
+        </fieldset>
         <details class="dialog-details">
           <summary class="small">もっと良い声にしたいとき</summary>
           <p class="small muted">声の良さは端末に入っている声で決まります。無料で、ぐっと良くなります。</p>
@@ -128,10 +143,12 @@ you | ju | 前の n とつながる | ニュ"></textarea>
 </main>
 
 <footer>
-  <p class="muted small">音声は瞬間英作文アプリと同じ読み上げ（Web Speech API・英語のみ）です。合成音声なので実際のネイティブの崩れ方とは差があります。発音記号とカタカナを主役に、音声は補助として使ってください。</p>
+  <p class="muted small">音声は瞬間英作文アプリと同じ読み上げ（Web Speech API・英語のみ）です。「音声の設定」で <strong>AI の音声</strong>（置き場で作った音）に切り替えられます。どちらも合成音声なので、実際のネイティブの崩れ方とは差があります。発音記号とカタカナを主役に、音声は補助として使ってください。</p>
 </footer>
 
 <script src="assets/speech.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/aivoice.js"></script>
 <script src="data/seed.js"></script>
 <script src="app.js"></script>
 </body>
