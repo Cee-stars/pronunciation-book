@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="くずれた英語の音の本">
+  <!-- 紙の色の下地に、朱の本。上に出ているのは、本から出てくる音。 -->
+  <rect width="512" height="512" fill="#b4542c"/>
+  <g fill="none" stroke="#fdfaf3" stroke-width="26" stroke-linecap="round">
+    <path d="M300 214 Q328 170 300 126"/>
+    <path d="M352 232 Q396 170 352 108"/>
+  </g>
+  <circle cx="232" cy="170" r="30" fill="#fdfaf3"/>
+  <g fill="#fdfaf3">
+    <path d="M256 330 C 206 300 148 294 100 306 L100 410 C 148 398 206 404 256 432 Z"/>
+    <path d="M256 330 C 306 300 364 294 412 306 L412 410 C 364 398 306 404 256 432 Z"/>
+  </g>
+  <path d="M256 330 L256 432" stroke="#b4542c" stroke-width="14" stroke-linecap="round"/>
+</svg>

@@ -5,6 +5,6 @@
 set -eu
 rm -rf dist
 mkdir -p dist
-cp index.html app.js styles.css dist/
+cp index.html app.js styles.css manifest.webmanifest dist/
 cp -r assets data dist/
 echo "dist/ に $(find dist -type f | wc -l) 個のファイルを用意しました"
