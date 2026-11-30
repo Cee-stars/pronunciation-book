@@ -58,7 +58,7 @@ window.PB_BOOK = {
             { t: "name", name: "みじかい弟", text: "速く話すときだけ出てくる、短い形。them には 'em という弟がいる。日本語の「言っている」と「言ってる」と同じ。" },
             { t: "name", name: "音のない「っ」", text: "止めるだけで、音は鳴らさない。でも、長さは残る。「あっ」の「っ」と同じ。止める場所は、舌のときと、のどのときがある。" },
             { t: "name", name: "くっつく音", text: "前の単語のおしりと、次の単語の頭がつながって、一つの音になる。" },
-            { t: "p", text: "名前は、このさきの章でもう三つ増える。先に四つ覚えれば足りる。" },
+            { t: "p", text: "名前は、このさきの章でもう増える。でも、先に四つ覚えれば足りる。" },
             { t: "end", text: "この四つで、半分は読める。" }
           ]
         }
@@ -341,28 +341,28 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "知らない単語が、ひとつもない" },
             { t: "p", text: "こんどの文は長い。でも、むずかしい単語はひとつもない。" },
-            { t: "p", text: "And they'll give you all the details, which is normally what you would do over WhatsApp, but you could just get it real quick." },
-            { t: "listen", en: "And they'll give you all the details, which is normally what you would do over WhatsApp, but you could just get it real quick.", text: "聞いてみてほしい。" },
-            { t: "p", text: "単語は24個。ところが、口から出てくる山は7つしかない。" },
-            { t: "p", text: "give / details / normally / do / WhatsApp / get / quick。この7つだ。" },
-            { t: "p", text: "のこりの17語は、ぜんぶつぶれる。" },
+            { t: "listen", en: "And they'll give you all the details, which is normally what you would do over WhatsApp, but you could just get it real quick.", text: "まず、聞いてみてほしい。長いので、ボタンだけ置いておく。" },
+            { t: "p", text: "息つぎは三回。この文は、三つのかたまりでできている。" },
+            { t: "p", text: "単語は24個。ところが、強く言うところは7か所しかない。" },
+            { t: "p", text: "この強く言うところを、これから「山」と呼ぶことにする。" },
+            { t: "p", text: "山は、give / details / normally / do / WhatsApp / get / quick。のこりの17語は、ぜんぶつぶれる。" },
             { t: "end", text: "24の単語が、7つの山になる。" }
           ]
         },
         {
           id: "e2",
-          title: "アンネイル",
+          title: "エンネイル",
           blocks: [
-            { t: "h", text: "アンネイル" },
+            { t: "h", text: "エンネイル" },
             { t: "p", text: "まず and they'll。「アンド・ゼイル」とは言わない。" },
-            { t: "kana", kana: "アンネイル", en: "and they'll", ipa: "ənˈneɪɫ" },
+            { t: "kana", kana: "エンネイル", en: "and they'll", ipa: "ənˈneɪɫ" },
             { t: "p", text: "and の d が落ちるのは、前の章で見たとおり。のこるのは「エン」の n だ。" },
             { t: "p", text: "そのあとに they の th が来る。th は舌を歯のあいだに出す、弱い音だった。" },
             { t: "p", text: "弱いから、ここでも負ける。負けて、前の n のまねをする。" },
-            { t: "p", text: "n が二つぶんの長さになって、「アンネイル」。" },
+            { t: "p", text: "n が二つぶんの長さになって、「エンネイル」。" },
             { t: "name", name: "まねする音", text: "n や l のあとの th は、前の音のまねをする。in the は「インナ」、on the は「オンナ」、and then は「アンネン」。" },
             { t: "soramimi", text: "「あんネイル」。爪の話をしているみたいに聞こえたら、それで合っている。" },
-            { t: "aloud", text: "「アンネイル」。これだけ、3回。" },
+            { t: "aloud", text: "「エンネイル」。これだけ、3回。" },
             { t: "end", text: "th は、となりの音のまねをする。" }
           ]
         },
@@ -370,13 +370,11 @@ window.PB_BOOK = {
           id: "e3",
           title: "オーラ",
           blocks: [
-            { t: "h", text: "五つの音が、二つになる" },
+            { t: "h", text: "オーラが出てくる" },
             { t: "p", text: "つぎは all the。頭の中では「オール・ザ」だ。" },
             { t: "p", text: "でも、ここでも同じことが起きる。l のあとの th が、l のまねをする。" },
             { t: "kana", kana: "オーラ", en: "all the", ipa: "ˈɔlə" },
             { t: "soramimi", text: "「オーラ」。あの、人から出ているというオーラと同じ音。" },
-            { t: "p", text: "all the details は、頭の中では「オール・ザ・ディ・テー・ルズ」で五つ。" },
-            { t: "p", text: "実際の口は、二つしか動かない。" },
             { t: "aloud", text: "「オーラ」。これだけ、3回。" },
             { t: "end", text: "and they'll も all the も、同じ「まねする音」。" }
           ]
@@ -391,11 +389,26 @@ window.PB_BOOK = {
             { t: "p", text: "でも、この人の口から出てくるのは、こうだ。" },
             { t: "kana", kana: "ディーテイオズ", en: "details", ipa: "ˈditeɪɫz" },
             { t: "p", text: "強いのは、前の「ディー」。そして、おしりの l が「オ」になる。" },
-            { t: "name", name: "ウにとける l", text: "単語のおしりの l は、「ウ」や「オ」に変わる。消えるのではない。they'll は「ネイオ」、real は「リオ」、people は「ピーポー」。" },
+            { t: "p", text: "日本語の「ディテール」を思い出すと、まちがえる。あれは後ろが高い。英語は前が高い。「ディー」で山を作る。" },
+            { t: "name", name: "とける音", text: "単語のおしりの l は、「ウ」や「オ」に変わる。消えるのではない。real は「リオ」、people は「ピーポー」、well は「ウェオ」。" },
             { t: "cross", text: "前の章で「like の l は消えない」と書いた。あれは単語の頭の l。頭の l はちゃんと言う。おしりの l はとける。" },
             { t: "keep", text: "おしりの「ズ」は落とさない。落とすと、何個あるのか分からなくなる。" },
-            { t: "aloud", text: "「オーラ・ディーテイオズ」。ゆっくり3回。" },
+            { t: "aloud", text: "「ディーテイオズ」。3回。" },
             { t: "end", text: "強いのは前。おしりの l は「オ」。" }
+          ]
+        },
+        {
+          id: "e4b",
+          title: "五つが、二つになる",
+          blocks: [
+            { t: "h", text: "五つが、二つになる" },
+            { t: "p", text: "ここで、all the details をつなげてみる。" },
+            { t: "p", text: "頭の中では「オール・ザ・ディ・テー・ルズ」で五つ。" },
+            { t: "p", text: "でも、実際に口が動くのは二回だけだ。" },
+            { t: "kana", kana: "オーラディーテイオズ", en: "all the details", ipa: "ˈɔləˈditeɪɫz" },
+            { t: "keep", text: "のこす音は「ディー」。ここだけ高くて長い。あとは全部、その助走と余韻。" },
+            { t: "aloud", text: "「オーラ・ディーテイオズ」。ゆっくり3回。" },
+            { t: "end", text: "五つの字が、二つの動きになる。" }
           ]
         },
         {
@@ -407,7 +420,7 @@ window.PB_BOOK = {
             { t: "kana", kana: "ワチャ", en: "what you", ipa: "wʌtʃə" },
             { t: "p", text: "おもしろいのは、ここだ。t も y も、消えていない。" },
             { t: "p", text: "t の口のまま y を言おうとすると、どちらでもない音が生まれる。それが「チャ」だ。" },
-            { t: "name", name: "まざり音", text: "二つの音がまざって、三つめの別の音が生まれる。t + you は「チャ」。d + you は「ヂュ」。did you は「ディヂュ」。" },
+            { t: "name", name: "生まれる音", text: "二つの音がまざって、三つめの別の音が生まれる。t と you で「チャ」。d と you で「ヂュ」。did you は「ディヂュ」。" },
             { t: "p", text: "この文には、もう一回出てくる。but you だ。" },
             { t: "kana", kana: "バチャ", en: "but you", ipa: "bətʃə" },
             { t: "aloud", text: "「ワチャ」「バチャ」。ならべて3回。" },
@@ -423,10 +436,7 @@ window.PB_BOOK = {
             { t: "p", text: "でも、二回は言わない。舌を上につけたまま、離さずに do へ行く。" },
             { t: "kana", kana: "ワチャワドゥー", en: "what you would do", ipa: "wʌtʃə wəˈduː" },
             { t: "name", name: "二回言わない音", text: "同じ音がとなりあうと、一回だけ言って、そのぶん長くする。want to、hot tea、big game も同じ。" },
-            { t: "p", text: "could just も似ている。could の d が、just の「ヂャ」にとけて「クジャス」。" },
-            { t: "p", text: "そして just の t は落ちる。うしろに get の g が来るからだ。子音が三つ続くと、真ん中が落ちる。" },
-            { t: "kana", kana: "クジャス", en: "could just", ipa: "kəˈdʒʌs" },
-            { t: "aloud", text: "「ワチャワドゥー」「クジャス」。3回ずつ。" },
+            { t: "aloud", text: "「ワチャワドゥー」。3回。" },
             { t: "end", text: "同じ音は、二回言わない。" }
           ]
         },
@@ -438,23 +448,49 @@ window.PB_BOOK = {
             { t: "p", text: "normally。ノー・マ・リーと、三つで待っていると、通りすぎてしまう。" },
             { t: "kana", kana: "ノームリ", en: "normally", ipa: "ˈnɔɹmli" },
             { t: "p", text: "真ん中の「マ」が、つぶれてなくなる。残るのは二つだけ。" },
-            { t: "name", name: "つぶれた真ん中", text: "長い単語は、真ん中が落ちる。every は「エヴリ」、family は「ファムリ」、chocolate は「チョクリット」。" },
-            { t: "p", text: "which is は、前の章の much does と同じ形だ。「チ」に「ィズ」が貼りつく。" },
+            { t: "name", name: "つぶれた真ん中", text: "長い単語は、真ん中が落ちる。every は「エヴリ」、family は「ファムリ」、chocolate は「チョクリット」。音が三つならんだときも、真ん中が落ちる。" },
+            { t: "aloud", text: "「ノームリ」。3回。" },
+            { t: "end", text: "長い単語ほど、真ん中が消える。" }
+          ]
+        },
+        {
+          id: "e7b",
+          title: "ウィチズ",
+          blocks: [
+            { t: "h", text: "魔女が出てくる" },
+            { t: "p", text: "normally の前には、which is がいる。" },
+            { t: "p", text: "これは、前の章で見た much does とまったく同じ形だ。「チ」に「ィズ」が貼りつく。" },
             { t: "kana", kana: "ウィチズ", en: "which is", ipa: "wɪtʃɪz" },
             { t: "soramimi", text: "「ウィチズ」。witches（魔女たち）と同じ音。魔女が出てきたと思っていい。" },
+            { t: "keep", text: "「ズ」は落とさない。前の章の does と同じで、落とすと文がこわれて聞こえる。" },
             { t: "aloud", text: "「ウィチズ・ノームリ」。3回。" },
-            { t: "end", text: "長い単語ほど、真ん中が消える。" }
+            { t: "end", text: "同じ崩れ方が、別の文でまた出てきた。" }
           ]
         },
         {
           id: "e8",
           title: "ゲリッ・リオクイック",
           blocks: [
-            { t: "h", text: "最後のかたまり" },
+            { t: "h", text: "クジャス" },
+            { t: "p", text: "but you のつぎは、could just。" },
+            { t: "p", text: "could の d が、just の「ヂャ」にとけて、ひとつになる。これも「生まれる音」だ。" },
+            { t: "kana", kana: "クジャス", en: "could just", ipa: "kəˈdʒʌs" },
+            { t: "p", text: "そして just の t は落ちる。うしろに get の g が来て、母音でない音が三つならぶからだ。" },
+            { t: "p", text: "三つならぶと、真ん中が落ちる。前の章の ask them の k と同じだ。" },
+            { t: "aloud", text: "「バチャ・クジャス」。3回。" },
+            { t: "end", text: "三つならぶと、真ん中が落ちる。" }
+          ]
+        },
+        {
+          id: "e8b",
+          title: "ゲリッ・リオクイック",
+          blocks: [
+            { t: "h", text: "ゲリッ・リオクイック" },
             { t: "p", text: "get it。母音にはさまれた t だから、d のように濁る。" },
             { t: "kana", kana: "ゲリッ", en: "get it", ipa: "ˈɡɛɾɪʔ" },
+            { t: "name", name: "d に化ける t", text: "母音にはさまれた t は、d のように濁る。water は「ワーダー」、get it は「ゲリッ」。" },
             { t: "p", text: "そして it のおしりの t は、のどで止める。音は鳴らないが、長さは残る。" },
-            { t: "p", text: "ここをつめて「ゲリテイク」と言うと、別の言葉に聞こえてしまう。" },
+            { t: "p", text: "この「ッ」の長さをつめてしまうと、get it なのか get なのか、聞き分けられなくなる。" },
             { t: "p", text: "real quick の real は「リアル」ではない。おしりの l がとけて「リオ」。" },
             { t: "kana", kana: "リオクイック", en: "real quick", ipa: "ɹiɫˈkwɪk" },
             { t: "p", text: "意味も覚えておきたい。real quick は「本物の」ではなく、「さっと」「すぐに」。" },
@@ -468,7 +504,7 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "ぜんぶ、つなげてみる" },
             { t: "p", text: "息つぎは三回。三つのかたまりでできている。" },
-            { t: "kana", kana: "アンネイル　ギヴュ　オーラディーテイオズ", en: "And they'll give you all the details,", ipa: "ənˈneɪɫ ˈɡɪvjə ˈɔləˈditeɪɫz" },
+            { t: "kana", kana: "エンネイル　ギヴュ　オーラディーテイオズ", en: "And they'll give you all the details,", ipa: "ənˈneɪɫ ˈɡɪvjə ˈɔləˈditeɪɫz" },
             { t: "kana", kana: "ウィチズ　ノームリ　ワチャワドゥー　オウヴァワッツァップ", en: "which is normally what you would do over WhatsApp,", ipa: "wɪtʃɪz ˈnɔɹmli wʌtʃə wəˈduː oʊvɚˈwʌtsæp" },
             { t: "kana", kana: "バチャ　クジャス　ゲリッ　リオクイック", en: "but you could just get it real quick.", ipa: "bətʃə kəˈdʒʌs ˈɡɛɾɪʔ ɹiɫˈkwɪk" },
             { t: "keep", text: "のこす音は七つ。give / ディーテイオズ / ノームリ / do / ワッツァップ / get / quick。ここだけ拾えば、意味は分かる。" },
@@ -481,13 +517,18 @@ window.PB_BOOK = {
           title: "ワチャの文を、人に教える",
           blocks: [
             { t: "h", text: "ワチャの文を、人に教える" },
+            { t: "p", text: "この文には、崩れ方が11個も入っている。人の前で、11個は出せない。" },
+            { t: "p", text: "だから、まず言うのは、これ一つだけでいい。" },
+            { t: "line", text: "「what you は『ワチャ』になる。」" },
+            { t: "p", text: "これが言えたら、あとは「ほかにも、こんなのがある」で足りる。" },
             { t: "teach",
-              what: "and they'll は「アンネイル」、all the は「オーラ」、what you は「ワチャ」って聞こえる。",
-              why: "n や l のあとの th は、前の音のまねをして消える。t と you がまざると「チャ」っていう別の音が生まれる。",
-              show: "「イン・ザ」じゃなくて「インナ」って言ってみて。それと同じことが、and they'll でも起きてる。",
-              wrong: "「t が消えて『ワヤ』になる」ではない。t も y も消えていない。まざって「チャ」になっている。",
-              keep: "give の v と、details の「ズ」は落とさない。" },
-            { t: "end", text: "この三行が言えたら、もう説明できる人だ。" }
+              what: "what you は「ワチャ」、but you は「バチャ」って聞こえる。",
+              why: "t も you も消えてない。まざって「チャ」っていう別の音が生まれてる。",
+              show: "「ワット・ユー」って言ってから、だんだん速くしてみて。勝手に「ワチャ」になるから。",
+              wrong: "「t が消えて『ワユー』になる」ではない。消えたんじゃなくて、生まれてる。",
+              keep: "details の「ズ」と、ワチャの「チャ」ははっきり。" },
+            { t: "p", text: "ほかにも、エンネイル（and they'll）、オーラ（all the）、ウィチズ（which is）がある。聞かれたら、そのとき見ればいい。" },
+            { t: "end", text: "まず「ワチャ」。それだけでいい。" }
           ]
         }
       ]
@@ -557,7 +598,7 @@ window.PB_BOOK = {
             { t: "p", text: "ただし、つなぐ r が出るのは、次が母音のときだけ。子音の前では出ない。over WhatsApp はそのまま「オウヴァワッツァップ」。" },
             { t: "p", text: "おもしろいのはここから。r を言わない国の人は、r が無い単語なのに、r の音でつなぐことがある。" },
             { t: "p", text: "law and order が「ローランドーダ」。idea of が「アイディアロヴ」。くっつく音の、その国なりのやり方だ。" },
-            { t: "name", name: "ウにとける l、消える l", text: "単語のおしりの l は、アメリカでは「ウ・オ」になる（real →「リオ」）。イギリスとオーストラリアでは、さらに消えることがある（all the →「オーザ」、real →「リーウ」）。" },
+            { t: "name", name: "とける l、消える l", text: "単語のおしりの l は、アメリカでは「ウ・オ」になる（real →「リオ」）。イギリスとオーストラリアでは、さらに消えることがある（all the →「オーザ」、real →「リーウ」）。" },
             { t: "name", name: "d に化ける t", text: "母音にはさまれた t は、アメリカとオーストラリアでは d のように濁る。water は「ワーダー」、get it は「ゲディッ」。イギリスは濁らせず、のどで止めることが多い。" },
             { t: "p", text: "大事なのは、これが「母音にはさまれたとき」だけの話だということ。" },
             { t: "p", text: "うしろに子音が来るときと、文のおわりは、どの国でも止める。だから cost は、どの国でも「カス」。" },
@@ -594,14 +635,15 @@ window.PB_BOOK = {
               "it の t は、のどで止めるだけ。音は鳴らないけど、長さは残る。",
               "「ロングズィッ」って言ってみて。「ッ」で一回止めるのがコツ。" ] },
             { t: "script", title: "And they'll give you all the details...", lines: [
-              "「アンネイル・ギヴュ・オーラディーテイオズ」って聞こえる。",
+              "「エンネイル・ギヴュ・オーラディーテイオズ」って聞こえる。",
               "n や l のあとの th は、前の音のまねをして消える。in the が「インナ」になるのと同じ。",
               "what you は「ワチャ」。t と you がまざって、別の音が生まれてる。",
               "「イン・ザ」じゃなくて「インナ」って言ってみて。それと同じことが起きてる。" ] },
             { t: "script", title: "崩れ方の名前", lines: [
               "おなじ席の音。みじかい弟。音のない「っ」。くっつく音。この四つが土台。",
-              "あとは、まねする音（in the →インナ）。まざり音（what you →ワチャ）。ウにとける l（real →リオ）。",
-              "おまけがもう一つ。d に化ける t。water が「ワーダー」になるやつ。" ] },
+              "まねする音（in the →インナ）。生まれる音（what you →ワチャ）。とける音（real →リオ）。",
+              "つぶれた真ん中（normally →ノームリ）。二回言わない音（would do →ワドゥー）。d に化ける t（water →ワーダー）。",
+              "ぜんぶで九つ。でも、はじめの四つだけで半分は読める。" ] },
             { t: "script", title: "国がちがうとき", lines: [
               "弱い単語が小さくなる、単語どうしがくっつく。この仕組みはどの国でも同じ。",
               "ちがうのは、のばすか短いか、唇を丸めるかどうか。",
