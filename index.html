@@ -45,7 +45,8 @@
   <section id="view-voice" class="view hidden">
     <article class="paper">
       <h2>音の設定</h2>
-      <p class="small">読み上げるのは英語だけです。入っている声は端末ごとにちがうので、この設定はこの端末だけのものです。何も選ばなければ、いちばん良い声を自動で選びます。</p>
+      <p class="small">「聞く」「ゆっくり」は、<strong>AI の音声</strong>で鳴ります。置き場（Cloudflare）が使えないときだけ、端末の声に戻ります。読み上げるのは英語だけです。</p>
+      <p class="small">下は、AI の音声が使えないときに出る<strong>端末の声</strong>の設定です。</p>
       <label class="field-row"><span>声</span><select id="voice-select"></select></label>
       <div class="row">
         <button id="voice-test" class="btn" type="button">聞いてみる</button>
@@ -54,8 +55,8 @@
 
       <fieldset class="field-group">
         <legend>AI の音声</legend>
-        <label class="check"><input type="checkbox" id="opt-ai-voice"> 端末の声ではなく、置き場（Cloudflare）で作った音を使う</label>
-        <p class="small">作った音は端末にためるので、同じ文は2度作らせません。つながらないときは端末の声に戻ります。</p>
+        <label class="check"><input type="checkbox" id="opt-ai-voice"> AI の音声を使う（切ると、端末の声になります）</label>
+        <p class="small">瞬間英作文アプリと同じ作り方の音です。ページを開いた時点で先に作っておくので、押せばすぐ鳴ります。同じ文は2度作らせません。</p>
         <label class="field-row"><span>URL</span><input id="cf-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="空なら、このアドレスの /tts を使う"></label>
         <label class="field-row"><span>合言葉</span><input id="cf-room" type="text" autocomplete="off" spellcheck="false" placeholder="（任意）置き場に CODE を入れたときだけ"></label>
         <div class="row">

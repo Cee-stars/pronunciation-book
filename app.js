@@ -263,11 +263,26 @@
     window.scrollTo(0, 0);
   }
 
+  /** そのページの英語を、押される前に作ってためておく（順番に、1つずつ） */
+  function prefetchPage(page) {
+    if (!AI || !AI.enabled() || !AI.supported()) return;
+    var list = [];
+    page.blocks.forEach(function (b) {
+      if ((b.t === "kana" || b.t === "listen") && b.en) list.push(englishOnly(b.en));
+    });
+    (function next() {
+      var text = list.shift();
+      if (!text) return;
+      AI.prepare(text).then(function (ok) { if (ok) setTimeout(next, 150); });  // 失敗したら、そこで止める
+    })();
+  }
+
   function openPage(i) {
     at = Math.max(0, Math.min(pages.length - 1, i));
     var paper = $("#page");
     paper.innerHTML = "";
     pages[at].page.blocks.forEach(function (b) { paper.appendChild(renderBlock(b)); });
+    prefetchPage(pages[at].page);
     $("#prev").disabled = at === 0;
     var last = at === pages.length - 1;
     $("#next").textContent = last ? "もくじへ ▶" : "つぎ ▶";

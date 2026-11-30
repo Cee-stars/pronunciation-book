@@ -47,7 +47,8 @@
   function usingSameSite() { return !url(); }
   /** URL を入れていなくても、同じアドレスに置き場があるかもしれないので試す */
   function ready() { return true; }
-  function enabled() { return lsGet(LS_ON) === '1'; }
+  /** AI の音声を使うか。**既定は入**。切ったときだけ覚える */
+  function enabled() { return lsGet(LS_ON) !== '0'; }
 
   function setConfig(u, c) {
     lsSet(LS_URL, String(u || '').trim().replace(/\/+$/, ''));
@@ -56,7 +57,7 @@
   }
 
   function setEnabled(on) {
-    lsSet(LS_ON, on ? '1' : '');
+    lsSet(LS_ON, on ? '1' : '0');
     if (!on) stop();
     return enabled();
   }
@@ -178,6 +179,27 @@
     }, function () { return false; });
   }
 
+  /**
+   * 鳴らさずに、作ってためておくだけ。ページを開いたときに先回りで呼ぶ。
+   * すでにためてあれば何もしない。だめでも黙って false を返す。
+   */
+  function prepare(text) {
+    var s = store();
+    var clean = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, MAX_CHARS);
+    if (!clean || !enabled() || !s) return Promise.resolve(false);
+    var key = s.keyFor(clean, TAG);
+    if (making[key]) return Promise.resolve(false);
+    return s.get(key).then(function (rec) {
+      if (rec) return true;                       // もうある
+      making[key] = true;
+      return fetchClip(clean).then(function (res) {
+        delete making[key];
+        if (!res.ok) return false;
+        return s.put(key, res.blob).then(function () { return true; }, function () { return false; });
+      }, function () { delete making[key]; return false; });
+    }, function () { return false; });
+  }
+
   /** ためてある音の数と大きさ */
   function usage() {
     var s = store();
@@ -212,6 +234,8 @@
     setEnabled: setEnabled,
     /** AI の音声で鳴らす。鳴らせたら true */
     speak: speak,
+    /** 鳴らさずに作ってためておく */
+    prepare: prepare,
     /** 鳴っているものを止める */
     stop: stop,
     playing: playing,
