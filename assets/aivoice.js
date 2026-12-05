@@ -183,8 +183,11 @@
    * 鳴らさずに、作ってためておくだけ。ページを開いたときに先回りで呼ぶ。
    * すでにためてあれば何もしない。だめでも黙って false を返す。
    */
+  var prefetchOff = false;   // 一度失敗したら、このページを開いている間はもう試さない
+
   function prepare(text) {
     var s = store();
+    if (prefetchOff) return Promise.resolve(false);
     var clean = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, MAX_CHARS);
     if (!clean || !enabled() || !s) return Promise.resolve(false);
     var key = s.keyFor(clean, TAG);
@@ -194,9 +197,9 @@
       making[key] = true;
       return fetchClip(clean).then(function (res) {
         delete making[key];
-        if (!res.ok) return false;
+        if (!res.ok) { prefetchOff = true; return false; }
         return s.put(key, res.blob).then(function () { return true; }, function () { return false; });
-      }, function () { delete making[key]; return false; });
+      }, function () { delete making[key]; prefetchOff = true; return false; });
     }, function () { return false; });
   }
 
