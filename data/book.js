@@ -908,6 +908,219 @@ window.PB_BOOK = {
     },
 
     {
+      id: "d20261206",
+      date: "2026-12-06",
+      title: "あららの日",
+      pages: [
+        {
+          id: "h1",
+          title: "八つのかたまり",
+          blocks: [
+            { t: "h", text: "知っているものしか出てこない" },
+            { t: "p", text: "こんどは長い。43の単語がある。八つのかたまりでできている。" },
+            { t: "listen", en: "I've been to like licensing conventions where they're just selling licenses to different IP, and I don't know, they're always super interesting because a lot of business gets done here, and if you didn't know this existed then you would just never know.", text: "まず、聞いてみてほしい。" },
+            { t: "p", text: "でも、安心していい。この章に、新しい崩れ方は出てこない。" },
+            { t: "p", text: "ぜんぶ、ここまでに名前を付けたものばかりだ。つぶれた真ん中が五つ。二回言わない音が四つ。n に飲まれる音が四つ。" },
+            { t: "p", text: "43の単語が、17の山になる。長い文ほど、崩れ方は同じものの繰り返しになる。" },
+            { t: "end", text: "長い文は、知っているものの寄せ集め。" }
+          ]
+        },
+        {
+          id: "h2",
+          title: "ビンか、ビーンか",
+          blocks: [
+            { t: "h", text: "ゴミ箱か、豆か" },
+            { t: "p", text: "出だしは I've been to。「行ったことがある」。" },
+            { t: "kana", kana: "アイヴビンタ", en: "I've been to", ipa: "aɪv bɪn tə" },
+            { t: "p", text: "been は「ビーン」ではない。アメリカでは「ビン」と短い。" },
+            { t: "soramimi", text: "アメリカ人の been は bin（ゴミ箱）と同じ音。イギリスとオーストラリアの been は bean（豆）と同じ音。つづりはどちらも been。" },
+            { t: "cross", text: "ゴミ箱か、豆か。同じ単語が、国をまたぐと別の物の名前になる。" },
+            { t: "p", text: "to は「タ」。ちぢむ単語だ。三つで一かたまり、「アイヴビンタ」。" },
+            { t: "aloud", text: "「アイヴビンタ」。3回。" },
+            { t: "end", text: "同じ単語が、国をまたぐと別の物になる。" }
+          ]
+        },
+        {
+          id: "h3",
+          title: "ライ・ライスンスィン・ライスンスィズ",
+          blocks: [
+            { t: "h", text: "早口言葉のようなところ" },
+            { t: "p", text: "そのあとに、l で始まる単語が三つ続く。like、licensing、licenses。" },
+            { t: "kana", kana: "ライ・ライスンスィン・ライスンスィズ", en: "like licensing ... licenses", ipa: "laɪ ˈlaɪsn̩sɪŋ ... ˈlaɪsn̩sɪz" },
+            { t: "p", text: "like の k は鳴らない。うしろが l なので、舌を離さずにそのまま次へ行く。" },
+            { t: "p", text: "licensing は三拍。日本語の「ライセンシング」は六拍ある。半分だ。" },
+            { t: "keep", text: "licenses のおしりの「ズ」は落とさない。たくさん売っている、という話がここに乗っている。" },
+            { t: "aloud", text: "「ライ・ライスンスィン・ライスンスィズ」。3回。早口言葉だと思っていい。" },
+            { t: "end", text: "日本語になった英語は、たいてい倍の長さになっている。" }
+          ]
+        },
+        {
+          id: "h4",
+          title: "天気を売っている店",
+          blocks: [
+            { t: "h", text: "天気を売っている店" },
+            { t: "p", text: "where they're just selling licenses。" },
+            { t: "kana", kana: "ウェアザ", en: "where they're", ipa: "wɛɹðɚ" },
+            { t: "soramimi", text: "weather（天気）と、ほとんど同じ音。「天気が売られている店」に聞こえる。" },
+            { t: "p", text: "they're は、うしろに子音が来ると「ザ」になる。ちぢむ単語だ。" },
+            { t: "word", word: "just selling", kana: "ジャセリン", name: "二回言わない音", text: "just の t は落ちる。そして s が二つならぶので、一回だけ、少し長く言う。" },
+            { t: "aloud", text: "「ウェアザ・ジャセリン」。3回。" },
+            { t: "end", text: "切れ目は、単語の切れ目と合っていない。" }
+          ]
+        },
+        {
+          id: "h5",
+          title: "ディフルナイピー",
+          blocks: [
+            { t: "h", text: "そんな単語は、ない" },
+            { t: "p", text: "to different IP。「いろんな IP の」。" },
+            { t: "kana", kana: "タ　ディフルナイピー", en: "to different IP", ipa: "tə ˈdɪfɹn̩ aɪˈpi" },
+            { t: "p", text: "different は二拍。「ディファレント」ではない。真ん中がつぶれて「ディフルン」。" },
+            { t: "p", text: "おしりの t は、n に飲まれて消える。そして、そのまま IP の「アイ」にくっつく。" },
+            { t: "p", text: "耳には「ディフルン・タイピー」と届く。そこで「タイピーって何だ」と探しにいって、止まる。" },
+            { t: "cross", text: "ちなみに、この音は different type（ちがう種類）ともほとんど同じ。どちらで聞いても意味が通ってしまう。ネイティブも文脈で決めている。" },
+            { t: "end", text: "聞こえた切れ目で、単語を探してはいけない。" }
+          ]
+        },
+        {
+          id: "h6",
+          title: "ダノウ",
+          blocks: [
+            { t: "h", text: "ダノウ" },
+            { t: "p", text: "and I don't know。「なんというか」。考えながら話すときの、つなぎの言葉だ。" },
+            { t: "kana", kana: "アナイ　ダノウ", en: "and I don't know", ipa: "ənaɪ dəˈnoʊ" },
+            { t: "p", text: "don't know の t は無くなる。n も一つにまとまる。残るのは「ダノウ」。" },
+            { t: "p", text: "アメリカ人は、これを dunno と書くことがある。書き言葉になってしまうくらい、崩れた形が定着している。" },
+            { t: "word", word: "and I", kana: "アナイ", name: "くっつく音", text: "and の d は落ち（おなじ席の音）、残った n が I とつながる。" },
+            { t: "aloud", text: "「アナイ・ダノウ」。3回。" },
+            { t: "end", text: "崩れた形が、書き言葉になることもある。" }
+          ]
+        },
+        {
+          id: "h7",
+          title: "r は、母音の前で起き上がる",
+          blocks: [
+            { t: "h", text: "消えた r が、起き上がる" },
+            { t: "p", text: "さっき they're は「ザ」だった。ところが、ここでは形が変わる。" },
+            { t: "kana", kana: "ザローウェイズ", en: "they're always", ipa: "ðɚˈɔːlweɪz" },
+            { t: "p", text: "うしろに always の「オー」が来た。母音だ。すると、眠っていた r が起き上がって、次の頭にくっつく。" },
+            { t: "cross", text: "オーストラリアでは always が「オーワイズ」になる。l がとけて、「ウェイ」が「ワイ」に寄る（タイクと、トゥダイのページ）。" },
+            { t: "p", text: "同じことが、すぐ先でも起きる。" },
+            { t: "word", word: "super（単体）", kana: "スーパ", name: "", text: "うしろが子音なら、r は出てこない。" },
+            { t: "word", word: "super interesting", kana: "スーパリントゥレスティン", name: "くっつく音", text: "うしろが母音なら、r が起き上がってつながる。" },
+            { t: "p", text: "この一続きには r が八か所ある。全部この規則で決まっている。" },
+            { t: "aloud", text: "「ザローウェイズ」「スーパリントゥレスティン」。3回ずつ。" },
+            { t: "end", text: "r は死んでいない。母音の前でだけ起きる。" }
+          ]
+        },
+        {
+          id: "h8",
+          title: "あらら",
+          blocks: [
+            { t: "h", text: "あらら" },
+            { t: "p", text: "because a lot of。「たくさんの〜だから」。" },
+            { t: "p", text: "まず because。つづりは七文字ある。口から出るのは、二つの音だけだ。" },
+            { t: "kana", kana: "カズ", en: "because", ipa: "kəz" },
+            { t: "p", text: "「ビコーズ」と言うのは、強調しているときだけ。" },
+            { t: "p", text: "つぎに a lot of。t はラ行に化け、of は v まで無くなって「ラ」だけになる。" },
+            { t: "kana", kana: "アララ", en: "a lot of", ipa: "əˈlɑɾə" },
+            { t: "soramimi", text: "「あらら」。しかもこの文は「ここでは商談がたくさん成立する」という驚きの話だ。意味まで合ってしまう。" },
+            { t: "cross", text: "イギリスとオーストラリアは唇を丸めて「アロラ」。cost が「コス」になるのと同じ事情。" },
+            { t: "cross", text: "ちぢむ単語の中には、子音まで無くなるものがある。because は「カズ」、of は「ア」。この二つが横綱。" },
+            { t: "aloud", text: "「カザララ」。3回。" },
+            { t: "end", text: "七文字が、二つの音になる。" }
+          ]
+        },
+        {
+          id: "h9",
+          title: "ゲッツ・ダン・ヒア",
+          blocks: [
+            { t: "h", text: "ゲッツ" },
+            { t: "p", text: "business gets done here。「ここで商談が成立する」。" },
+            { t: "kana", kana: "ビズナス　ゲッツ　ダン　ヒア", en: "business gets done here", ipa: "ˈbɪznəs ɡɛts ˈdʌn hɪɹ" },
+            { t: "p", text: "business は二拍。「ビジネス」ではなく「ビズナス」。ここも真ん中がつぶれている。" },
+            { t: "p", text: "gets は「ゲッツ」。日本語で聞き慣れた、あの「ゲッツ」とまったく同じ音だ。" },
+            { t: "keep", text: "いちばん強いのは「ダン」。get done で「成立する」という意味の芯が、ここに乗っている。" },
+            { t: "aloud", text: "「ビズナス・ゲッツ・ダン・ヒア」。3回。" },
+            { t: "end", text: "強いところに、意味の芯がある。" }
+          ]
+        },
+        {
+          id: "h10",
+          title: "ディンノウ",
+          blocks: [
+            { t: "h", text: "「ない」は、どこにあるか" },
+            { t: "p", text: "and if you didn't know this existed。「これがあると知らなかったら」。" },
+            { t: "kana", kana: "アニフュ　ディンノウ", en: "and if you didn't know", ipa: "ənɪfjə ˈdɪdn̩ˌnoʊ" },
+            { t: "p", text: "didn't know。d は n に飲まれ、残った n と know の n が、ひとつの長い n になる。" },
+            { t: "p", text: "ここが、この一続きでいちばん危ないところだ。" },
+            { t: "wrong", bad: "「ディノウ」と短く言う", good: "それは did know（知っていた）。意味が逆になる。n を一拍ぶん持って「ディンンノウ」。" },
+            { t: "p", text: "英語は、「ない」という大事な意味を、n が長いか短いか、それだけに乗せている。" },
+            { t: "aloud", text: "「ディンノウ」。n を長く、3回。" },
+            { t: "end", text: "「ない」は、n の長さに乗っている。" }
+          ]
+        },
+        {
+          id: "h11",
+          title: "イグズィステッド",
+          blocks: [
+            { t: "h", text: "x は「クス」ではない" },
+            { t: "p", text: "this existed。「これがあった」。" },
+            { t: "kana", kana: "ディスィグズィステッド", en: "this existed", ipa: "ðɪsɪɡˈzɪstəd" },
+            { t: "p", text: "this の s が、existed の頭にくっついて、ひとかたまりになる。" },
+            { t: "p", text: "そして x。これを「クス」と読むと、通じない。「グズ」だ。" },
+            { t: "name", name: "x は「グズ」", text: "exist は「イグズィスト」、exam は「イグザム」、example は「イグザンポー」、exact は「イグザクト」。" },
+            { t: "keep", text: "おしりの「ッド」は落とさない。過去形がここに乗っている。落とすと「今ある」話になる。" },
+            { t: "aloud", text: "「ディスィグズィステッド」。3回。" },
+            { t: "end", text: "x は「グズ」。" }
+          ]
+        },
+        {
+          id: "h12",
+          title: "43の単語が、17の山に",
+          blocks: [
+            { t: "h", text: "43の単語が、17の山に" },
+            { t: "kana", kana: "アイヴビンタ・ライ・ライスンスィン・クンヴェンシュンズ", en: "I've been to like licensing conventions", ipa: "aɪv bɪn tə laɪ ˈlaɪsn̩sɪŋ kənˈvɛnʃn̩z" },
+            { t: "kana", kana: "ウェアザ・ジャセリン・ライスンスィズ・タ・ディフルナイピー", en: "where they're just selling licenses to different IP,", ipa: "wɛɹðɚ dʒəsˈsɛlɪŋ ˈlaɪsn̩sɪz tə ˈdɪfɹn̩ aɪˈpi" },
+            { t: "kana", kana: "アナイ・ダノウ・ザローウェイズ・スーパリントゥレスティン", en: "and I don't know, they're always super interesting", ipa: "ənaɪ dəˈnoʊ ðɚˈɔːlweɪz ˈsupɚ ˈɪntɹəstɪŋ" },
+            { t: "aloud", text: "ここまでを、一つずつ3回。言えるところだけでいい。" },
+            { t: "end", text: "前半は、ここまで。" }
+          ]
+        },
+        {
+          id: "h12b",
+          title: "43の単語が、17の山に（後半）",
+          blocks: [
+            { t: "h", text: "つづき" },
+            { t: "kana", kana: "カザララ・ビズナス・ゲッツ・ダン・ヒア", en: "because a lot of business gets done here,", ipa: "kəzəˈlɑɾə ˈbɪznəs ɡɛts ˈdʌn hɪɹ" },
+            { t: "kana", kana: "アニフュ・ディンノウ・ディスィグズィステッド", en: "and if you didn't know this existed", ipa: "ənɪfjə ˈdɪdn̩ˌnoʊ ðɪsɪɡˈzɪstəd" },
+            { t: "kana", kana: "ゼニュ・ワジャス・ネヴァ・ノウ", en: "then you would just never know.", ipa: "ðɛnjə wəˈdʒʌs ˈnɛvɚ ˈnoʊ" },
+            { t: "keep", text: "とくに大きいのは三つ。イントゥレスティン、ダン、ノウ。面白い／成立する／知らないまま。話の芯が、ちょうどこの三つに乗っている。" },
+            { t: "aloud", text: "かたまりを一つずつ、3回。言えるところだけでいい。" },
+            { t: "end", text: "43の単語が、17の山になった。" }
+          ]
+        },
+        {
+          id: "h13",
+          title: "あららの文を、人に教える",
+          blocks: [
+            { t: "h", text: "あららの文を、人に教える" },
+            { t: "p", text: "この一続きで、人に言っていちばん役に立つのは、これだ。" },
+            { t: "line", text: "「didn't know は『ディンンノウ』。n を長く。短く言うと did know（知っていた）になって、意味が逆になる。」" },
+            { t: "teach",
+              what: "didn't know は「ディンノウ」。n がひとつ、長く鳴るだけ。",
+              why: "d が n に飲まれて、残った n と know の n がひとつにまとまるから。",
+              show: "「ディノウ」と「ディンンノウ」を続けて言ってみて。前が「知ってた」、後が「知らなかった」。",
+              wrong: "「t が聞こえないから分からない」ではない。t はもともと鳴らない。長さだけが手がかり。",
+              keep: "n を一拍ぶん持つ。existed のおしりの「ッド」も落とさない。" },
+            { t: "p", text: "ほかにも、あらら（a lot of）、カズ（because）、ウェアザ（where they're）がある。聞かれたら、そのとき見ればいい。" },
+            { t: "end", text: "まず「ディンンノウ」。それだけでいい。" }
+          ]
+        }
+      ]
+    },
+
+    {
       id: "world",
       date: "",
       title: "国がちがうと、音もちがう",
@@ -1039,6 +1252,11 @@ window.PB_BOOK = {
               "n のとなりの t は、n に飲まれて消える。舌が同じ場所にいるから、動かないだけ。",
               "most importantly も「モウスティン・ポーンリ」。まん中の t が無い。",
               "「トゥエンティ」って言ってから「トゥエニー」って言ってみて。後のほうがネイティブ。" ] },
+            { t: "script", title: "didn't know と did know", lines: [
+              "didn't know は「ディンンノウ」。n を長く一回だけ鳴らす。",
+              "短く「ディノウ」と言うと did know（知っていた）になって、意味が逆になる。",
+              "t はもともと鳴らない。だから長さだけが手がかり。",
+              "「ディノウ」と「ディンンノウ」を続けて言ってみて。前が知ってた、後が知らなかった。" ] },
             { t: "script", title: "崩れ方の名前", lines: [
               "おなじ席の音。みじかい弟。音のない「っ」。くっつく音。この四つが土台。",
               "まねする音（in the →インナ）。生まれる音（what you →ワチャ）。とける音（real →リオ）。",
