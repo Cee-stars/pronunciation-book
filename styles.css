@@ -182,3 +182,37 @@ select,input{
 }
 .aloud .label{display:block;font-size:.75rem;color:var(--red);font-weight:700;margin-bottom:.2rem}
 .box.line{background:#fff;border:2px solid var(--green);font-size:1.05rem;line-height:1.9}
+
+/* 拍の棒（カタカナの代わり）。高さ＝強さ、幅＝長さ。中に英語のつづり */
+.beat{margin:1.4rem 0}
+.beat-row{display:flex;align-items:flex-end;gap:.45rem}
+.bu{flex:1 1 0;min-width:0;text-align:center;cursor:pointer;background:none;border:none;padding:0}
+.bu.tie{margin-right:-.45rem}
+.bu-sp{
+  font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1.5;
+  letter-spacing:0;color:var(--ink);word-break:keep-all;margin-bottom:.25rem;
+}
+.bu.on .bu-sp{font-size:1.5rem;font-weight:700}
+.bu-bar{height:9px;border-radius:5px;background:#ddd0b8}
+.bu.on .bu-bar{height:20px;background:var(--red)}
+.bu.tie .bu-bar{border-top-right-radius:0;border-bottom-right-radius:0}
+.bu.tie + .bu .bu-bar{border-top-left-radius:0;border-bottom-left-radius:0}
+.bu-ipa{font-size:.8rem;letter-spacing:0;color:#9b9183;margin-top:.3rem;line-height:1.6}
+.bu:active .bu-bar{opacity:.6}
+
+.bu-sp .gone{color:#cabea9;text-decoration:line-through;text-decoration-thickness:2px}
+.bu-sp .held{border:1.5px solid #c3b49a;border-radius:4px;padding:0 .12em;color:var(--ink-soft)}
+.bu-sp .weak{font-size:.72em;color:#a99d8a}
+.bu-sp .morph{border-bottom:2.5px solid var(--red);padding-bottom:1px}
+
+.beat-play{display:flex;gap:.5rem;justify-content:center;margin-top:.9rem}
+.beat-hint{font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:.5rem;line-height:1.8}
+.beat-legend{margin-top:.5rem;display:flex;flex-direction:column;gap:.15rem}
+.beat-legend .lg{font-size:.75rem;color:var(--ink-soft);line-height:1.7}
+.beat-legend .lg::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.4em}
+.beat-legend .gone::before{content:"";border-top:2px solid #cabea9;height:0;margin-bottom:.2em}
+.beat-legend .held::before{border:1.5px solid #c3b49a;border-radius:3px}
+.beat-legend .weak::before{background:#d9cfbd;border-radius:50%}
+.beat-legend .morph::before{border-bottom:2.5px solid var(--red);height:0;margin-bottom:.1em}
+.beat-row.one{justify-content:center}
+.beat-row.one .bu{flex:0 0 46%}

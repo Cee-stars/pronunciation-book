@@ -44,6 +44,8 @@ window.PB_BOOK = {
             { t: "p", text: "でも、安心して使っていい。耳の入口としては、いちばん役に立つ。" },
             { t: "p", text: "発音記号は、カタカナの下に小さく置いてある。読めなくていい。気になる人だけ見ればいい。" },
             { t: "p", text: "そのかわり、口の中で何が起きているかは、毎回ことばで書く。そこが本当の中身だ。" },
+            { t: "cross", text: "12月5日の章から、書き方を変えた。カタカナはやめて、音を棒で見せている。棒ひとつが、ひと山。棒の中に英語のつづり、下に小さく発音記号。棒をおすと、そこだけ鳴る。" },
+            { t: "cross", text: "カタカナが出てくるのは、空耳の箱だけ。あれは笑うためのもので、発音の書き方ではない。" },
             { t: "end", text: "カタカナは、耳のための地図。" }
           ]
         },
@@ -547,7 +549,7 @@ window.PB_BOOK = {
             { t: "p", text: "ここまで、音がとなりの音にくっついたり、化けたりする話を見てきた。" },
             { t: "p", text: "こんどは、単語そのものが小さくなる話だ。" },
             { t: "p", text: "英語には、文の中でいつも小さくなる単語がある。for、can、to、of、you。どれも短い単語だ。" },
-            { t: "name", name: "ちぢむ単語", text: "大事でない小さい単語は、文の中でちぢむ。母音はあいまいになり、拍が立たなくなる。for は「ファ」、can は「クン」、to は「タ」、of は「アヴ」。" },
+            { t: "name", name: "ちぢむ単語", text: "大事でない小さい単語は、文の中でちぢむ。母音はあいまいになり、拍が立たなくなる。for、can、to、of。どれも一瞬で通りすぎる。" },
             { t: "cross", text: "「みじかい弟」（them → 'em）とはちがう。あちらは別の形に替わる話。こちらは同じ単語が小さくなる話。" },
             { t: "p", text: "この章で見ていくのは、四つの言葉だ。for、can、that'll、do you。" },
             { t: "end", text: "強く読まない単語は、ちぢむ。" }
@@ -557,17 +559,17 @@ window.PB_BOOK = {
           id: "f2",
           title: "ファ",
           blocks: [
-            { t: "h", text: "for は「フォー」ではない" },
+            { t: "h", text: "for は、のばさない" },
             { t: "p", text: "This is for you! 「これ、あなたにだよ」。" },
             { t: "listen", en: "This is for you!", text: "聞いてみてほしい。" },
-            { t: "p", text: "for のところを、耳をすまして探しても、「フォー」は出てこない。" },
-            { t: "kana", kana: "ファ", en: "for", ipa: "fɚ" },
-            { t: "p", text: "fur（毛皮）という別の単語と、まったく同じ音になる。どちらも「ファ」。のばさない。あいまいな「ア」が、ひと息だけ。" },
-            { t: "kana", kana: "ディスィズ・ファ・ユー", en: "This is for you!", ipa: "ˈðɪsɪz fɚ ˈjuː" },
+            { t: "p", text: "for のところを耳をすまして探しても、のばした音は出てこない。" },
+            { t: "beat", en: "for", units: [ { s: "_for_", ipa: "fɚ", w: 1 } ] },
+            { t: "p", text: "fur（毛皮）という別の単語と、まったく同じ音になる。のばさない。力の抜けた母音が、ひと息だけ。" },
+            { t: "beat", en: "This is for you!", units: [ { s: "This is", ipa: "ˈðɪsɪz", w: 3, on: true }, { s: "_for_", ipa: "fɚ", w: 1 }, { s: "you!", ipa: "ˈjuː", w: 2, on: true } ] },
             { t: "p", text: "この文で大きいのは you。for ではない。" },
-            { t: "wrong", bad: "ていねいに「フォー・ユー」と言う", good: "for が強くなると、「ほかの誰でもなく、あなたに」という意味になってしまう。ふつうは「ファ」。" },
-            { t: "aloud", text: "「ディスィズ・ファ・ユー」。3回。" },
-            { t: "end", text: "for は「ファ」。fur と同じ。" }
+            { t: "wrong", bad: "for をのばして、はっきり言う", good: "for が強くなると、「ほかの誰でもなく、あなたに」という意味になってしまう。ふつうは一瞬で通りすぎる。" },
+            { t: "aloud", text: "まず1回聞く。for は力を抜いて一瞬で、you を大きく。3回。" },
+            { t: "end", text: "for はのばさない。fur と同じ音。" }
           ]
         },
         {
@@ -576,28 +578,27 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "for の三つの顔" },
             { t: "p", text: "for は、場所によって顔を変える。ここは覚えなくていい。そういうものがある、と見ておくだけでいい。" },
-            { t: "word", word: "for（ふつう）", kana: "ファ", name: "", text: "for you は「ファユー」。for me は「ファミー」。" },
-            { t: "word", word: "for（うしろが母音）", kana: "ファラ", name: "くっつく音", text: "for a moment は「ファラモーメント」。r が顔を出して、次の母音とつながる。" },
-            { t: "word", word: "for（強いとき）", kana: "フォー", name: "", text: "What's that for? のように、for そのものを聞きたいとき。" },
-            { t: "aloud", text: "「ファユー」「ファラモーメント」。3回ずつ。" },
-            { t: "end", text: "ふつうは「ファ」。母音の前だけ「ファラ」。" }
+            { t: "word", word: "for（ふつう）", kana: "fɚ", name: "", text: "for you、for me。のばさず、一瞬で次へ行く。" },
+            { t: "word", word: "for（うしろが母音）", kana: "fɚɹə", name: "くっつく音", text: "for a moment。r が顔を出して、次の母音とつながる。" },
+            { t: "word", word: "for（強いとき）", kana: "ˈfoɹ", name: "", text: "What's that for? のように、for そのものを聞きたいとき。ここだけのばす。" },
+            { t: "aloud", text: "for you と for a moment。続けて3回ずつ。" },
+            { t: "end", text: "ふつうはのばさない。母音の前だけ、r が出る。" }
           ]
         },
         {
           id: "f3",
           title: "クン",
           blocks: [
-            { t: "h", text: "can は「キャン」ではない" },
+            { t: "h", text: "can は、はっきり言わない" },
             { t: "p", text: "can も、ちぢむ単語だ。文の中では、こうなる。" },
-            { t: "kana", kana: "クン", en: "can", ipa: "kən" },
-            { t: "p", text: "「キン」と書いてある教材もある。どちらでもいい。同じ音だ。" },
+            { t: "beat", en: "I can go.", units: [ { s: "I", ipa: "aɪ", w: 1 }, { s: "_can_", ipa: "kən", w: 1 }, { s: "go", ipa: "ˈɡoʊ", w: 2, on: true } ] },
+            { t: "p", text: "教材によって書き方はちがう。でも中身は同じで、はっきりしない、短い音だ。" },
             { t: "p", text: "大事なのは、母音の種類ではない。短くて、弱くて、拍が立たないことだ。" },
-            { t: "p", text: "強く言いたいときだけ、「キャン」にもどる。" },
-            { t: "wrong", bad: "ていねいに「アイ・キャン・ゴー」と言う", good: "弱い can を強く言うと、can't（できない）に聞こえる。意味が反対になる。「アイ・クン・ゴウ」。" },
-            { t: "p", text: "ちなみに can't は「キャンッ」。この本では、ずっとこの書き方にする。" },
-            { t: "cross", text: "弱い can は、アメリカでは「キン」寄り、イギリスとオーストラリアでは「カン・クン」。どちらも正しい。×ではない。" },
-            { t: "aloud", text: "「アイクン・ゴウ」。I can go。3回。" },
-            { t: "end", text: "can は「クン」。強いのは、そのあとの動詞。" }
+            { t: "p", text: "強く言いたいときだけ、はっきりした母音にもどる。" },
+            { t: "wrong", bad: "I can go の can を、はっきり大きく言う", good: "弱い can を強く言うと、can't（できない）に聞こえる。意味が反対になる。can は小さく、go を大きく。" },
+            { t: "cross", text: "弱い can の母音は、アメリカでは i に近く、イギリスとオーストラリアでは a に近い。どちらも正しい。×ではない。" },
+            { t: "aloud", text: "まず1回聞く。can は力を抜いて一瞬で、go を大きく。I can go。3回。" },
+            { t: "end", text: "can は小さく。強いのは、そのあとの動詞。" }
           ]
         },
         {
@@ -607,10 +608,10 @@ window.PB_BOOK = {
             { t: "h", text: "can と can't を、どう見分けるか" },
             { t: "p", text: "ここは、まちがえると意味が反対になる。いちばん大事なページだ。" },
             { t: "p", text: "まず、やってはいけないこと。t を探すこと。" },
-            { t: "p", text: "can't の t は、うしろに子音が来ると聞こえない。I can't go は「キャンッ・ゴウ」。t は鳴らない。" },
-            { t: "name", name: "手がかりは、大きさ", text: "can't は大きくて長い。can はつぶれて短い。「キャン」とはっきり聞こえたら can't。「クン」と潜っていたら can。" },
+            { t: "p", text: "can't の t は、うしろに母音でない音が来ると聞こえない。I can't go の t は鳴らない。" },
+            { t: "name", name: "手がかりは、大きさ", text: "can't は大きくて長い。can はつぶれて短い。はっきり強く聞こえたら can't。潜っていたら can。" },
             { t: "p", text: "もうひとつ。どこが強いかを聞く。I can GO は動詞が強い。I CAN'T go は can't 自身が強い。" },
-            { t: "aloud", text: "「アイクン・ゴウ」「アイキャンッ・ゴウ」。ならべて3回。" },
+            { t: "aloud", text: "I can go と I can't go。ならべて3回。can は小さく、can't は大きく長く。" },
             { t: "end", text: "t を探さない。大きさを聞く。" }
           ]
         },
@@ -621,11 +622,11 @@ window.PB_BOOK = {
             { t: "h", text: "それでも迷ったら" },
             { t: "p", text: "前のページの「大きさ」が、手がかりの本体だ。ここから先は、おまけだと思っていい。" },
             { t: "p", text: "ひとつだけ、大きさが使えない場面がある。文のおわりだ。" },
-            { t: "p", text: "Yes, I can. では can も強く「キャン」と言う。つぶれない。だから大きさでは決められない。" },
-            { t: "p", text: "この場面でだけ、おしりの t を聞く。No, I can't. なら「キャーント」と t が顔を出す。" },
+            { t: "p", text: "Yes, I can. では can も強く言う。つぶれない。だから大きさでは決められない。" },
+            { t: "p", text: "この場面でだけ、おしりの t を聞く。No, I can't. なら、最後に t が顔を出す。" },
             { t: "cross", text: "t が役に立つのは、ここだけ。文のとちゅうでは、t を探してはいけない。" },
-            { t: "name", name: "「キン」なら、できる", text: "相手がアメリカの人だと分かっているとき。「キン」と聞こえたら、それは can。can't に「キン」という形はない。" },
-            { t: "p", text: "相手がイギリスかオーストラリアの人なら、もっと楽だ。can't が「カーント」と長くなる。別の単語に聞こえるので、迷わない。" },
+            { t: "name", name: "母音が i に近ければ、できる", text: "相手がアメリカの人だと分かっているとき。can の母音が i に近く聞こえたら、それは can。can't の母音は、いつも a に近い。" },
+            { t: "p", text: "相手がイギリスかオーストラリアの人なら、もっと楽だ。can't の母音が長くのびる。別の単語に聞こえるので、迷わない。" },
             { t: "p", text: "それでも分からないことはある。そのときは、聞き返していい。" },
             { t: "p", text: "ここはネイティブどうしでも聞き返している場所だ。聞き返すのは、失敗ではない。" },
             { t: "line", text: "「Can or can't?（できる? できない?）」" },
@@ -636,14 +637,14 @@ window.PB_BOOK = {
           id: "f5",
           title: "ザロゥ",
           blocks: [
-            { t: "h", text: "ザロゥ" },
+            { t: "h", text: "三つ重なった、ひと山" },
             { t: "p", text: "that'll。that will の短い形だ。" },
-            { t: "kana", kana: "ザロゥ", en: "that'll", ipa: "ˈðæɾl̩" },
+            { t: "beat", en: "that'll", units: [ { s: "tha{t}'ll", ipa: "ˈðæɾl̩", w: 2, on: true } ] },
             { t: "p", text: "ここには、知っている崩れ方が三つ重なっている。" },
-            { t: "word", word: "that'll の t", kana: "ラ行", name: "d に化ける t", text: "母音にはさまれているので、d のように濁る。「ザト」ではなく「ザラ」。" },
-            { t: "word", word: "that'll の 'll", kana: "ロゥ", name: "みじかい弟＋とける音", text: "will が 'll という短い形になり（みじかい弟）、その l が「ウ・オ」にとける（とける音）。だから「ル」とは言わない。I'll、they'll、it'll も同じ。" },
-            { t: "p", text: "三つ重なって、ぜんぶで1拍。「ザロゥ」。" },
-            { t: "aloud", text: "「ザロゥ・ワーク」。That'll work。3回。" },
+            { t: "word", word: "that'll の t", kana: "ɾ", name: "d に化ける t", text: "母音にはさまれているので、d のように濁る。" },
+            { t: "word", word: "that'll の 'll", kana: "l̩", name: "みじかい弟＋とける音", text: "will が 'll という短い形になり（みじかい弟）、その l が母音のような音にとける（とける音）。舌先は上につけたまま。I'll、they'll、it'll も同じ。" },
+            { t: "p", text: "三つ重なって、ぜんぶで1拍。棒は一本しか立たない。" },
+            { t: "aloud", text: "That'll work。1拍で言いきる。3回。" },
             { t: "end", text: "知っている崩れ方が、三つ重なっただけ。" }
           ]
         },
@@ -653,29 +654,29 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "that'll と that all" },
             { t: "p", text: "この二つは、よく混ざる。並べてみる。" },
-            { t: "kana", kana: "ザロゥ", en: "that'll", ipa: "ˈðæɾl̩" },
-            { t: "kana", kana: "ザドーゥ", en: "that all", ipa: "ðæɾ ˈɔːɫ" },
+            { t: "beat", en: "that'll", units: [ { s: "tha{t}'ll", ipa: "ˈðæɾl̩", w: 2, on: true } ] },
+            { t: "beat", en: "that all", units: [ { s: "tha{t}", ipa: "ðæɾ", w: 2, tie: true }, { s: "all", ipa: "ˈɔːɫ", w: 2, on: true } ] },
             { t: "p", text: "t がラ行に化けるのは、どちらも同じ。ちがうのは、うしろだ。" },
             { t: "p", text: "that'll のおしりは l だけ。母音がない。だから短くて、弱い。1拍。" },
-            { t: "p", text: "that all の all には、はっきりした「オー」がある。そこに拍が立つ。2拍。" },
-            { t: "keep", text: "「オー」が聞こえたら that all。聞こえなかったら that'll。それだけ。" },
-            { t: "aloud", text: "「ザロゥ・ワーク」「イズ・ザドーゥ」。ならべて3回。" },
-            { t: "end", text: "「オー」があるか、ないか。" }
+            { t: "p", text: "that all の all には、はっきりした長い母音がある。そこに拍が立つ。2拍。" },
+            { t: "keep", text: "長い母音が聞こえたら that all。聞こえなかったら that'll。それだけ。" },
+            { t: "aloud", text: "That'll work と Is that all? ならべて3回。" },
+            { t: "end", text: "長い母音が、あるか、ないか。" }
           ]
         },
         {
           id: "f7",
           title: "ヂュ",
           blocks: [
-            { t: "h", text: "また会った、ヂュ" },
+            { t: "h", text: "また会った、d と you" },
             { t: "p", text: "Do you usually wake up early? 「ふだん早起きする?」" },
             { t: "listen", en: "Do you usually wake up early?", text: "聞いてみてほしい。" },
-            { t: "p", text: "Do you は、二つで1拍。「ドゥー・ユー」とは言わない。" },
-            { t: "kana", kana: "ヂュ", en: "do you", ipa: "dʒu" },
-            { t: "p", text: "これは、前の章の what you →「ワチャ」と同じだ。d と you がまざって、別の音が生まれる。" },
-            { t: "cross", text: "「生まれる音」。t と you で「チャ」、d と you で「ヂュ」。同じ仕組みが、また出てきた。" },
-            { t: "aloud", text: "「ヂュ」。これだけ、3回。" },
-            { t: "end", text: "d と you で「ヂュ」。前の章と同じ。" }
+            { t: "p", text: "Do you は、二つで1拍。二つに分けては言わない。" },
+            { t: "beat", en: "do you", units: [ { s: "{d}o _you_", ipa: "dʒu", w: 2 } ] },
+            { t: "p", text: "これは、前の章の what you と同じだ。d と you がまざって、別の音が生まれる。" },
+            { t: "cross", text: "「生まれる音」。t と you、d と you。どちらも、二つがまざって三つめの音になる。同じ仕組みが、また出てきた。" },
+            { t: "aloud", text: "do you。1拍で、3回。" },
+            { t: "end", text: "d と you がまざる。前の章と同じ。" }
           ]
         },
         {
@@ -684,12 +685,12 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "のこりも、ちぢむ" },
             { t: "p", text: "usually は、ちぢむ単語ではない。大事な長い単語だ。" },
-            { t: "p", text: "でも、長い単語には長い単語の崩れ方がある。「ユー・ジュ・ア・リー」で四つではない。三つだ。" },
-            { t: "word", word: "usually", kana: "ユージュリ", name: "つぶれた真ん中", text: "真ん中がつぶれて、三つになる。" },
-            { t: "word", word: "wake up", kana: "ウェイカップ", name: "くっつく音", text: "wake のおしりと up の頭がつながる。" },
-            { t: "kana", kana: "ヂュ・ユージュリ・ウェイカップ・アーリ", en: "Do you usually wake up early?", ipa: "dʒu ˈjuːʒəli ˈweɪkʌp ˈɚli" },
-            { t: "cross", text: "オーストラリアでは「ワイカップ」に聞こえる。wake の「エイ」が「アイ」に寄るからだ（タイクと、トゥダイのページ）。" },
-            { t: "aloud", text: "「ヂュ・ユージュリ・ウェイカップ・アーリ」。3回。" },
+            { t: "p", text: "でも、長い単語には長い単語の崩れ方がある。四つに分けては言わない。三つだ。" },
+            { t: "word", word: "usually", kana: "ˈjuːʒəli", name: "つぶれた真ん中", text: "真ん中がつぶれて、三つになる。" },
+            { t: "word", word: "wake up", kana: "ˈweɪkʌp", name: "くっつく音", text: "wake のおしりと up の頭がつながって、ひとかたまりになる。" },
+            { t: "beat", en: "Do you usually wake up early?", units: [ { s: "{D}o _you_", ipa: "dʒu", w: 2 }, { s: "usu_a_lly", ipa: "ˈjuːʒəli", w: 3, on: true }, { s: "wake up", ipa: "ˈweɪkʌp", w: 3, on: true }, { s: "early", ipa: "ˈɚli", w: 2, on: true } ] },
+            { t: "cross", text: "オーストラリアでは wake の母音が ai に寄る。おまけの章にその話がある。" },
+            { t: "aloud", text: "Do you usually wake up early? かたまりごとに3回。言えるところだけでいい。" },
             { t: "end", text: "同じ崩れ方が、別の文でまた出てきた。" }
           ]
         },
@@ -699,14 +700,14 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "ちぢむ単語を、人に教える" },
             { t: "p", text: "この章で、人に言う価値がいちばん高いのは can だ。まちがえると、意味が反対になるからだ。" },
-            { t: "line", text: "「can は『クン』。はっきり『キャン』と聞こえたら、それは can't のほう。」" },
+            { t: "line", text: "「can は、ほとんど聞こえないくらい小さい。はっきり強く聞こえたら、それは can't のほう。」" },
             { t: "teach",
-              what: "I can go は「アイクン・ゴウ」。can はつぶれて、ほとんど聞こえない。",
+              what: "I can go の can は、つぶれて、ほとんど聞こえない。",
               why: "強く読まない単語は、文の中でちぢむから。can't のほうは自分の拍を持っていて、大きくて長い。",
-              show: "「アイ・キャン・ゴー」ってはっきり言ってみて。ネイティブには can't に聞こえるから。",
+              show: "can をはっきり大きく言ってみて。ネイティブには can't に聞こえるから。",
               wrong: "「t が聞こえたら can't」ではない。can't の t は、うしろに子音が来ると鳴らない。",
               keep: "can は小さく。そのあとの動詞を大きく。" },
-            { t: "p", text: "ほかにも、for は「ファ」、that'll は「ザロゥ」、do you は「ヂュ」。聞かれたら、そのとき見ればいい。" },
+            { t: "p", text: "ほかにも、for、that'll、do you がある。聞かれたら、そのとき見ればいい。" },
             { t: "end", text: "まず can。それだけでいい。" }
           ]
         }
@@ -724,13 +725,13 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "あの白鳥は、どこから来た" },
             { t: "p", text: "英語には、こういう双子がいる。" },
-            { t: "kana", kana: "ザッツワン", en: "that's one", ipa: "ðæts wʌn" },
-            { t: "kana", kana: "ザッツワン", en: "that swan", ipa: "ðæt swʌn" },
+            { t: "beat", en: "that's one", units: [ { s: "that's", ipa: "ðæts", w: 2, tie: true }, { s: "one", ipa: "wʌn", w: 2, on: true } ] },
+            { t: "beat", en: "that swan", units: [ { s: "that", ipa: "ðæt", w: 2, tie: true }, { s: "swan", ipa: "swʌn", w: 2, on: true } ] },
             { t: "p", text: "上が「それがひとつ」。下が「あの白鳥」。" },
             { t: "p", text: "英語はちがう。カタカナは同じ。書きまちがいではない。" },
             { t: "p", text: "音はまったく同じで、ちがうのは、どこで切るかだけだ。" },
             { t: "p", text: "だから英語は、切れ目のない一本の音として入ってくる。単語の数だけ切れ目があるわけではない。" },
-            { t: "soramimi", text: "「ザッツワン」と聞こえたとき、白鳥の話かもしれない。文脈で決めるしかない。" },
+            { t: "soramimi", text: "この音が聞こえたとき、白鳥の話かもしれない。文脈で決めるしかない。" },
             { t: "end", text: "音に、切れ目はない。" }
           ]
         },
@@ -738,13 +739,13 @@ window.PB_BOOK = {
           id: "g2",
           title: "ヤー、ナー",
           blocks: [
-            { t: "h", text: "ヤー、ナー" },
+            { t: "h", text: "yeah は、答えではない" },
             { t: "p", text: "こんどの文は、And yeah で始まる。" },
             { t: "listen", en: "And yeah, that's one way you can find a supplier.", text: "聞いてみてほしい。" },
             { t: "p", text: "この yeah は、「はい」ではない。" },
             { t: "p", text: "相手の話を受け止めただけの音だ。日本語の「うんうん」に近い。" },
             { t: "p", text: "だから、ここを「はい」と訳すと、話が合わなくなる。答えは、そのあとに来る。" },
-            { t: "cross", text: "オーストラリアでは、この yeah が「ヤー」と平たくなる。ヤー・ナーという返事の話が、おまけの章にある。" },
+            { t: "cross", text: "オーストラリアでは、この yeah が平たくのびる。Yeah, nah という返事の話が、おまけの章にある。" },
             { t: "end", text: "yeah は、いつも「はい」ではない。" }
           ]
         },
@@ -754,12 +755,12 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "英語を崩すと、日本語に戻る" },
             { t: "p", text: "find a supplier。「仕入れ先を見つける」。" },
-            { t: "kana", kana: "ファインダ・サプライア", en: "find a supplier", ipa: "ˈfaɪndə səˈplaɪɚ" },
-            { t: "p", text: "find と a がくっついて「ファインダ」。カメラのファインダーと、ほとんど同じ音だ。" },
-            { t: "p", text: "そのうしろは「サプライア」。日本語のサプライヤーと、ほとんど同じ。" },
+            { t: "beat", en: "find a supplier", units: [ { s: "find", ipa: "ˈfaɪn", w: 2, on: true, tie: true }, { s: "a", ipa: "də", w: 1 }, { s: "supplier", ipa: "səˈplaɪɚ", w: 3, on: true } ] },
+            { t: "p", text: "find と a がくっついて、ひとかたまりになる。カメラのファインダーと、ほとんど同じ音だ。" },
+            { t: "p", text: "そのうしろの supplier も、日本語のサプライヤーと、ほとんど同じ。" },
             { t: "soramimi", text: "「さ、プライヤー」。工具が出てきたように聞こえる。布を買いに行く話なのに。" },
             { t: "p", text: "英語をくずすと、日本語になっているカタカナ語に戻る。おかしな話だが、よく起きる。" },
-            { t: "aloud", text: "「ファインダ・サプライア」。3回。" },
+            { t: "aloud", text: "find a supplier。二つの山で、3回。" },
             { t: "end", text: "くずれた英語は、カタカナ語に近づく。" }
           ]
         },
@@ -768,16 +769,16 @@ window.PB_BOOK = {
           title: "10の単語が、4つの山に",
           blocks: [
             { t: "h", text: "10の単語が、4つの山に" },
-            { t: "kana", kana: "アン・イェア", en: "And yeah,", ipa: "ən ˈjɛə" },
-            { t: "kana", kana: "ザッツワンウェイ", en: "that's one way", ipa: "ðæts ˈwʌnweɪ" },
-            { t: "kana", kana: "ユクン・ファインダ・サプライア", en: "you can find a supplier.", ipa: "jəkən ˈfaɪndə səˈplaɪɚ" },
-            { t: "p", text: "山は四つ。イェア、ワン、ファインダ、サプライア。" },
-            { t: "p", text: "とくに大きいのは二つ。ワンと、サプライア。" },
+            { t: "beat", en: "And yeah,", units: [ { s: "An~d~", ipa: "ən", w: 1, tie: true }, { s: "yeah", ipa: "ˈjɛə", w: 2, on: true } ] },
+            { t: "beat", en: "that's one way", units: [ { s: "that's", ipa: "ðæts", w: 2, tie: true }, { s: "one", ipa: "ˈwʌn", w: 2, on: true, tie: true }, { s: "way", ipa: "weɪ", w: 2 } ] },
+            { t: "beat", en: "you can find a supplier.", units: [ { s: "_you_ _can_", ipa: "jəkən", w: 2, tie: true }, { s: "find", ipa: "ˈfaɪn", w: 2, on: true, tie: true }, { s: "a", ipa: "də", w: 1 }, { s: "supplier", ipa: "səˈplaɪɚ", w: 3, on: true } ] },
+            { t: "p", text: "山は四つ。yeah、one、find a、supplier。" },
+            { t: "p", text: "とくに大きいのは二つ。one と supplier。" },
             { t: "p", text: "one が強いのには理由がある。「ひとつのやり方」。つまり「ほかにもある」と言っている。" },
-            { t: "cross", text: "道路標識の「ワンウェイ」。オーストラリアでは「ワンワイ」になる（タイクと、トゥダイのページ）。日本語になっている言葉ほど、崩れると詰まりやすい。" },
-            { t: "word", word: "you can", kana: "ユクン", name: "ちぢむ単語", text: "前の章そのまま。can は「キャン」ではない。" },
+            { t: "cross", text: "道路標識の「ワンウェイ」。オーストラリアでは way の母音が ai に寄る。日本語になっている言葉ほど、崩れると詰まりやすい。" },
+            { t: "word", word: "you can", kana: "jəkən", name: "ちぢむ単語", text: "前の章そのまま。can ははっきり言わない。" },
             { t: "keep", text: "that's の「ツ」は落とさない。これが「〜である」の印だ。落とすと文がこわれる。" },
-            { t: "aloud", text: "「ユクン・ファインダ・サプライア」。3回。" },
+            { t: "aloud", text: "you can find a supplier。三つの山で、3回。" },
             { t: "end", text: "10の単語が、4つの山になった。" }
           ]
         },
@@ -786,14 +787,15 @@ window.PB_BOOK = {
           title: "いちばん丁寧な音が、まっさきに捨てられる",
           blocks: [
             { t: "h", text: "いちばん丁寧な音が、先に消える" },
-            { t: "p", text: "most importantly。日本人はこう言う。モ・ス・ト・イン・ポー・タント・リー。" },
+            { t: "p", text: "most importantly。日本人は、字のとおりに七つの音で言おうとする。" },
             { t: "p", text: "ところが、ネイティブの口から出てくるのは、これだ。" },
-            { t: "kana", kana: "モウスティン・ポーンリ", en: "most importantly", ipa: "ˈmoʊstɪmˈpɔɹʔn̩li" },
+            { t: "beat", en: "most importantly", units: [ { s: "most", ipa: "ˈmoʊst", w: 2, on: true, tie: true }, { s: "im", ipa: "ɪm", w: 1 }, { s: "por", ipa: "ˈpɔɹ", w: 2, on: true, tie: true }, { s: "tan[t]_ly_", ipa: "ʔn̩li", w: 2 } ] },
             { t: "p", text: "important のまん中の t が、どこにもない。" },
             { t: "p", text: "いちばん丁寧に言っているつもりの音が、ネイティブがまっさきに捨てる音だった。" },
-            { t: "name", name: "n に飲まれる音", text: "n のとなりの t や d は、n に飲まれて消える。twenty は「トゥエニー」、winter は「ウィナー」、internet は「イナネッ」、didn't は「ディンッ」。" },
+            { t: "name", name: "n に飲まれる音", text: "n のとなりの t や d は、n に飲まれて消える。twenty、winter、internet、didn't。どれも t が無くなって、n だけが残る。" },
+            { t: "beat", en: "twenty", units: [ { s: "twen", ipa: "ˈtwɛ", w: 2, on: true, tie: true }, { s: "~t~y", ipa: "ni", w: 1 } ] },
             { t: "cross", text: "「おなじ席の音」（and の d）の、いちばん強い形だと思えばいい。あちらは d が立たないだけ。こちらは t が丸ごと無くなって、n だけが残る。" },
-            { t: "aloud", text: "「トゥエニー」「ウィナー」。3回ずつ。" },
+            { t: "aloud", text: "twenty と winter。t を抜いて、3回ずつ。" },
             { t: "end", text: "n のとなりの t は、消える。" }
           ]
         },
@@ -803,12 +805,12 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "すきまに、小さい音が生える" },
             { t: "p", text: "see if。見てみる、という意味だ。" },
-            { t: "p", text: "「スィー・イフ」と、二つ並べて言おうとすると、口が止まる。母音のあとに母音が来るからだ。" },
+            { t: "p", text: "see と if を、そのまま二つ並べて言おうとすると、口が止まる。母音のあとに母音が来るからだ。" },
             { t: "p", text: "そこで、英語はすきまに小さい音を生やす。" },
-            { t: "kana", kana: "スィーイフ", en: "see if", ipa: "ˈsiːjɪf" },
-            { t: "name", name: "つなぎのイ・ウ", text: "母音と母音のあいだに、小さい「イ」や「ウ」が生える。be able は「ビーイエイボ」、go on は「ゴウウォン」、do it は「ドゥーウィッ」。" },
-            { t: "cross", text: "「生まれる音」（what you →ワチャ）とは別もの。あちらは二つがまざって別の音になる話。こちらは、何もないすきまに生える話。" },
-            { t: "aloud", text: "「スィーイフ」「ゴウウォン」。3回ずつ。" },
+            { t: "beat", en: "see if", units: [ { s: "see", ipa: "ˈsiː", w: 2, on: true, tie: true }, { s: "if", ipa: "jɪf", w: 2 } ] },
+            { t: "name", name: "つなぎのイ・ウ", text: "母音と母音のあいだに、小さい y や w の音が生える。be able、go on、do it。どれも、つなぎ目に音がひとつ増える。" },
+            { t: "cross", text: "「生まれる音」（what you）とは別もの。あちらは二つがまざって別の音になる話。こちらは、何もないすきまに生える話。" },
+            { t: "aloud", text: "see if と go on。つなぎ目を切らずに、3回ずつ。" },
             { t: "end", text: "すきまは、埋められる。" }
           ]
         },
@@ -818,12 +820,12 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "また出てきた、まねする音" },
             { t: "p", text: "feel the fabric。布をさわってみる。" },
-            { t: "kana", kana: "フィーラ・ファブリック", en: "feel the fabric", ipa: "ˈfiːlə ˈfæbɹɪk" },
+            { t: "beat", en: "feel the fabric", units: [ { s: "feel", ipa: "ˈfiː", w: 2, on: true, tie: true }, { s: "{the}", ipa: "lə", w: 1 }, { s: "fabric", ipa: "ˈfæbɹɪk", w: 3, on: true } ] },
             { t: "p", text: "the が、どこにもない。「ザ」が消えている。" },
-            { t: "p", text: "これは、もう知っている崩れ方だ。all the が「オーラ」になったのと、まったく同じ。" },
-            { t: "cross", text: "l のあとの th は、l のまねをする。「まねする音」。in the が「インナ」になるのも同じ仲間。" },
+            { t: "p", text: "これは、もう知っている崩れ方だ。all the のときと、まったく同じ。" },
+            { t: "cross", text: "l のあとの th は、l のまねをする。「まねする音」。in the や and they'll も同じ仲間。" },
             { t: "keep", text: "feel の l は、無くしてはいけない。無くすと fee（料金）に聞こえる。「ウ」でいいが、言うこと。" },
-            { t: "aloud", text: "「フィーラ・ファブリック」。3回。" },
+            { t: "aloud", text: "feel the fabric。二つの山で、3回。" },
             { t: "end", text: "同じ崩れ方が、また出てきた。" }
           ]
         },
@@ -833,11 +835,11 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "ネイティブにも分からない" },
             { t: "p", text: "the quality is。品質が、という意味だ。" },
-            { t: "kana", kana: "ザ・クワラリズ", en: "the quality is", ipa: "ðə ˈkwɑləɾiz" },
-            { t: "p", text: "quality の t が、ラ行に化けている。「d に化ける t」。water が「ワーダー」になるのと同じだ。" },
-            { t: "cross", text: "イギリスとオーストラリアは唇を丸めて「クウォラリ」。cost が「コス」になるのと同じ事情。" },
+            { t: "beat", en: "the quality is", units: [ { s: "the", ipa: "ðə", w: 1, tie: true }, { s: "quali{t}y", ipa: "ˈkwɑləɾi", w: 3, on: true, tie: true }, { s: "is", ipa: "z", w: 1 } ] },
+            { t: "p", text: "quality の t が、d のように濁っている。「d に化ける t」。water と同じだ。" },
+            { t: "cross", text: "イギリスとオーストラリアは、ここで唇を丸める。cost のときと同じ事情。" },
             { t: "p", text: "もうひとつ、同じ音になるものがある。" },
-            { t: "kana", kana: "ザ・クワラリズ", en: "the qualities", ipa: "ðə ˈkwɑləɾiz" },
+            { t: "beat", en: "the qualities", units: [ { s: "the", ipa: "ðə", w: 1, tie: true }, { s: "quali{t}ies", ipa: "ˈkwɑləɾiz", w: 4, on: true } ] },
             { t: "p", text: "the quality is（品質が）と、the qualities（品質たち）。アメリカ人の口では、この二つは同じ音になる。" },
             { t: "p", text: "どちらなのかは、前後の話でしか分からない。ネイティブも、そうしている。" },
             { t: "end", text: "聞き分けられない音は、ネイティブも聞き分けていない。" }
@@ -849,12 +851,12 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "あったや" },
             { t: "p", text: "up to your。あなたの基準に、届いている。" },
-            { t: "kana", kana: "アッタヤ", en: "up to your", ipa: "ˈʌptə jɚ" },
+            { t: "beat", en: "up to your", units: [ { s: "u[p]", ipa: "ˈʌp", w: 2, on: true, tie: true }, { s: "_to_", ipa: "tə", w: 1 }, { s: "_your_", ipa: "jɚ", w: 1 } ] },
             { t: "soramimi", text: "「あったや」。関西弁に聞こえる。しかも、この文は「品質が基準に届いていた」という話だ。意味まで合ってしまう。" },
             { t: "p", text: "up の p は、音にしない。でも、唇はちゃんと閉じる。閉じないと別の音になる。" },
             { t: "cross", text: "音のない「っ」は、t だけではない。p や k でも起きる。口はその形を作るが、音は鳴らさない。" },
-            { t: "p", text: "to と your は、どちらもちぢむ単語。「タ」と「ヤ」。" },
-            { t: "aloud", text: "「アッタヤ」。唇を閉じて、3回。" },
+            { t: "p", text: "to と your は、どちらもちぢむ単語。どちらも一瞬で通りすぎる。" },
+            { t: "aloud", text: "up to your。p で唇を閉じて、音は出さずに、3回。" },
             { t: "end", text: "空耳が、意味まで当たることがある。" }
           ]
         },
@@ -862,13 +864,13 @@ window.PB_BOOK = {
           id: "g10",
           title: "スタンダーズ",
           blocks: [
-            { t: "h", text: "スタンダーズ" },
+            { t: "h", text: "standards" },
             { t: "p", text: "最後は standards。基準、という意味だ。" },
-            { t: "kana", kana: "スタンダーズ", en: "standards", ipa: "ˈstændɚdz" },
+            { t: "beat", en: "standards", units: [ { s: "stan", ipa: "ˈstæn", w: 2, on: true, tie: true }, { s: "dards", ipa: "dɚdz", w: 2 } ] },
             { t: "p", text: "まん中の d は、軽く残る。" },
-            { t: "p", text: "ここから先は覚えなくていい。くだけた速い場面でだけ、この d も n に飲まれて「スタンナーズ」になることがある。" },
+            { t: "p", text: "ここから先は覚えなくていい。くだけた速い場面でだけ、この d も n に飲まれて、n だけになることがある。" },
             { t: "keep", text: "おしりの「ズ」は落とさない。これが「いくつもある」という印だ。quality is の「ズ」も同じ。" },
-            { t: "aloud", text: "「スタンダーズ」。3回。" },
+            { t: "aloud", text: "standards。おしりの z まで言って、3回。" },
             { t: "end", text: "おしりのズは、いつも大事。" }
           ]
         },
@@ -877,12 +879,12 @@ window.PB_BOOK = {
           title: "18の単語が、8つの山に",
           blocks: [
             { t: "h", text: "18の単語が、8つの山に" },
-            { t: "kana", kana: "アン・モウスティン・ポーンリ", en: "And most importantly,", ipa: "ən ˈmoʊstɪmˈpɔɹʔn̩li" },
-            { t: "kana", kana: "ユクン・アクシュリ・フィーラ・ファブリック", en: "you can actually feel the fabric,", ipa: "jəkən ˈækʃəli ˈfiːlə ˈfæbɹɪk" },
-            { t: "kana", kana: "スィーイフ・ザ・クワラリズ", en: "see if the quality is", ipa: "ˈsiːjɪf ðə ˈkwɑləɾiz" },
-            { t: "kana", kana: "アッタヤ・スタンダーズ", en: "up to your standards.", ipa: "ˈʌptə jɚ ˈstændɚdz" },
+            { t: "beat", en: "And most importantly,", units: [ { s: "An~d~", ipa: "ən", w: 1, tie: true }, { s: "most", ipa: "ˈmoʊst", w: 2, on: true, tie: true }, { s: "im", ipa: "ɪm", w: 1 }, { s: "por", ipa: "ˈpɔɹ", w: 2, on: true, tie: true }, { s: "tan[t]_ly_", ipa: "ʔn̩li", w: 2 } ] },
+            { t: "beat", en: "you can actually feel the fabric,", units: [ { s: "_you_ _can_", ipa: "jəkən", w: 2, tie: true }, { s: "actu_a_lly", ipa: "ˈækʃəli", w: 3, on: true }, { s: "feel", ipa: "ˈfiː", w: 2, on: true, tie: true }, { s: "{the}", ipa: "lə", w: 1 }, { s: "fabric", ipa: "ˈfæbɹɪk", w: 3, on: true } ] },
+            { t: "beat", en: "see if the quality is", units: [ { s: "see", ipa: "ˈsiː", w: 2, on: true, tie: true }, { s: "if", ipa: "jɪf", w: 1 }, { s: "the", ipa: "ðə", w: 1, tie: true }, { s: "quali{t}y is", ipa: "ˈkwɑləɾiz", w: 4, on: true } ] },
+            { t: "beat", en: "up to your standards.", units: [ { s: "u[p]", ipa: "ˈʌp", w: 2, on: true, tie: true }, { s: "_to_ _your_", ipa: "təjɚ", w: 2 }, { s: "stan", ipa: "ˈstæn", w: 2, on: true, tie: true }, { s: "dards", ipa: "dɚdz", w: 2 } ] },
             { t: "cross", text: "この二行は、ひと息。長いので、二つに分けて書いてある。" },
-            { t: "keep", text: "とくに大きいのは三つ。ポーンリ、ファブリック、スタンダーズ。かたまりの最後が、いつも大きい。" },
+            { t: "keep", text: "とくに大きいのは三つ。importantly、fabric、standards。かたまりの最後が、いつも大きい。" },
             { t: "aloud", text: "かたまりを一つずつ、3回。言えるところだけでいい。" },
             { t: "end", text: "18の単語が、8つの山になった。" }
           ]
@@ -893,15 +895,15 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "あったやの文を、人に教える" },
             { t: "p", text: "この章で、人に言っていちばんおどろかれるのは、これだ。" },
-            { t: "line", text: "「twenty は『トゥエンティ』じゃない。『トゥエニー』。n のとなりの t は、消える。」" },
+            { t: "line", text: "「twenty の t は、言わない。n のとなりの t は、n に飲まれて消える。」" },
             { t: "teach",
-              what: "most importantly は「モウスティン・ポーンリ」。important のまん中の t が、どこにもない。",
+              what: "most importantly を聞くと、important のまん中の t が、どこにもない。",
               why: "n のとなりの t は、n に飲まれて消えるから。twenty も winter も internet も、同じことが起きてる。",
-              show: "「トゥエンティ」って言ってみて。そのあと「トゥエニー」。後のほうが、ネイティブの言い方。",
+              show: "twenty を字のとおりに言ってみて。そのあと、t を抜いて言ってみて。後のほうが、ネイティブの言い方。",
               wrong: "「速いから省略してる」ではない。t が n に飲まれて、n だけが残ってる。",
               keep: "that's の「ツ」と、standards の「ズ」は落とさない。" },
-            { t: "p", text: "ほかにも、あったや（up to your）、スィーイフ（see if）、フィーラ（feel the）がある。聞かれたら、そのとき見ればいい。" },
-            { t: "end", text: "まず「トゥエニー」。それだけでいい。" }
+            { t: "p", text: "ほかにも、up to your、see if、feel the がある。聞かれたら、そのとき見ればいい。" },
+            { t: "end", text: "まず twenty の t。それだけでいい。" }
           ]
         }
       ]
