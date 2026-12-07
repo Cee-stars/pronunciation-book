@@ -190,19 +190,22 @@ select,input{
 .bu.tie{margin-right:-.45rem}
 .bu-sp{
   font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1.5;
-  letter-spacing:0;color:var(--ink);word-break:keep-all;margin-bottom:.25rem;
+  letter-spacing:0;color:var(--ink);word-break:keep-all;
+  /* 英語の足もとをそろえる。そろっていないと目が左から右へ走らない */
+  min-height:2.2rem;display:flex;align-items:flex-end;justify-content:center;
 }
 .bu.on .bu-sp{font-size:1.5rem;font-weight:700}
 .bu-bar{height:9px;border-radius:5px;background:#ddd0b8}
 .bu.on .bu-bar{height:20px;background:var(--red)}
 .bu.tie .bu-bar{border-top-right-radius:0;border-bottom-right-radius:0}
 .bu.tie + .bu .bu-bar{border-top-left-radius:0;border-bottom-left-radius:0}
-.bu-ipa{font-size:.8rem;letter-spacing:0;color:#9b9183;margin-top:.3rem;line-height:1.6}
+.bu-ipa{font-size:.88rem;letter-spacing:0;color:#9b9183;margin-top:.3rem;line-height:1.6}
 .bu:active .bu-bar{opacity:.6}
 
 .bu-sp .gone{color:#cabea9;text-decoration:line-through;text-decoration-thickness:2px}
 .bu-sp .held{border:1.5px solid #c3b49a;border-radius:4px;padding:0 .12em;color:var(--ink-soft)}
-.bu-sp .weak{font-size:.72em;color:#a99d8a}
+.bu-sp .weak{font-size:.74em;letter-spacing:.02em}   /* 小さいだけ。色は薄くしない（弱い＝どうでもいい、ではない） */
+.bu-sp .born{font-size:.62em;color:var(--red);vertical-align:super;font-weight:700}
 .bu-sp .morph{border-bottom:2.5px solid var(--red);padding-bottom:1px}
 
 .beat-play{display:flex;gap:.5rem;justify-content:center;margin-top:.9rem}
@@ -216,3 +219,7 @@ select,input{
 .beat-legend .morph::before{border-bottom:2.5px solid var(--red);height:0;margin-bottom:.1em}
 .beat-row.one{justify-content:center}
 .beat-row.one .bu{flex:0 0 46%}
+
+.beat-legend .born::before{content:"";background:var(--red);border-radius:50%;width:.4em;height:.4em;margin-bottom:.35em}
+.speak.tiny-speak{font-size:.78rem;padding:.2rem .7rem;color:var(--ink-soft)}
+.beat-play.all{margin:1.2rem 0 .2rem;padding-top:.9rem;border-top:1px dashed var(--line)}

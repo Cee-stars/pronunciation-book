@@ -510,7 +510,7 @@ window.PB_BOOK = {
             { t: "kana", kana: "ウィチズ・ノームリ・ワチャワドゥー・オウヴァワッツァップ", en: "which is normally what you would do over WhatsApp,", ipa: "wɪtʃɪz ˈnɔɹmli wʌtʃə wəˈduː oʊvɚˈwʌtsæp" },
             { t: "kana", kana: "バチャ・クジャス・ゲリッ・リオクイック", en: "but you could just get it real quick.", ipa: "bətʃə kəˈdʒʌs ˈɡɛɾɪʔ ɹiɫˈkwɪk" },
             { t: "keep", text: "のこす音は七つ。give / ディーテイオズ / ノームリ / do / ワッツァップ / get / quick。ここだけ拾えば、意味は分かる。" },
-            { t: "aloud", text: "かたまりを一つずつ、3回。言えるところだけでいい。" },
+            { t: "aloud", text: "棒をひとつずつ押して、聞いて、3回。最後に、ぜんぶつなげて1回。言えるところだけでいい。" },
             { t: "end", text: "24の単語が、7つの山になった。" }
           ]
         },
@@ -562,13 +562,12 @@ window.PB_BOOK = {
             { t: "h", text: "for は、のばさない" },
             { t: "p", text: "This is for you! 「これ、あなたにだよ」。" },
             { t: "listen", en: "This is for you!", text: "聞いてみてほしい。" },
-            { t: "p", text: "for のところを耳をすまして探しても、のばした音は出てこない。" },
-            { t: "beat", en: "for", units: [ { s: "_for_", ipa: "fɚ", w: 1 } ] },
-            { t: "p", text: "fur（毛皮）という別の単語と、まったく同じ音になる。のばさない。力の抜けた母音が、ひと息だけ。" },
             { t: "beat", en: "This is for you!", units: [ { s: "This is", ipa: "ˈðɪsɪz", w: 3, on: true }, { s: "_for_", ipa: "fɚ", w: 1 }, { s: "you!", ipa: "ˈjuː", w: 2, on: true } ] },
+            { t: "p", text: "for のところを耳をすまして探しても、のばした音は出てこない。まん中の、低くて短い棒がそれだ。" },
+            { t: "p", text: "fur（毛皮）という別の単語と、まったく同じ音になる。のばさない。力の抜けた母音が、ひと息だけ。" },
             { t: "p", text: "この文で大きいのは you。for ではない。" },
             { t: "wrong", bad: "for をのばして、はっきり言う", good: "for が強くなると、「ほかの誰でもなく、あなたに」という意味になってしまう。ふつうは一瞬で通りすぎる。" },
-            { t: "aloud", text: "まず1回聞く。for は力を抜いて一瞬で、you を大きく。3回。" },
+            { t: "aloud", text: "まず1回聞く。This is for you!　for は力を抜いて、一瞬で。3回。" },
             { t: "end", text: "for はのばさない。fur と同じ音。" }
           ]
         },
@@ -581,7 +580,7 @@ window.PB_BOOK = {
             { t: "word", word: "for（ふつう）", kana: "fɚ", name: "", text: "for you、for me。のばさず、一瞬で次へ行く。" },
             { t: "word", word: "for（うしろが母音）", kana: "fɚɹə", name: "くっつく音", text: "for a moment。r が顔を出して、次の母音とつながる。" },
             { t: "word", word: "for（強いとき）", kana: "ˈfoɹ", name: "", text: "What's that for? のように、for そのものを聞きたいとき。ここだけのばす。" },
-            { t: "aloud", text: "for you と for a moment。続けて3回ずつ。" },
+            { t: "aloud", text: "まず1回ずつ聞く。for you と for a moment。for はどちらも一瞬で。3回ずつ。" },
             { t: "end", text: "ふつうはのばさない。母音の前だけ、r が出る。" }
           ]
         },
@@ -597,7 +596,7 @@ window.PB_BOOK = {
             { t: "p", text: "強く言いたいときだけ、はっきりした母音にもどる。" },
             { t: "wrong", bad: "I can go の can を、はっきり大きく言う", good: "弱い can を強く言うと、can't（できない）に聞こえる。意味が反対になる。can は小さく、go を大きく。" },
             { t: "cross", text: "弱い can の母音は、アメリカでは i に近く、イギリスとオーストラリアでは a に近い。どちらも正しい。×ではない。" },
-            { t: "aloud", text: "まず1回聞く。can は力を抜いて一瞬で、go を大きく。I can go。3回。" },
+            { t: "aloud", text: "まず1回聞く。I can go。can は力を抜いて、一瞬で。3回。" },
             { t: "end", text: "can は小さく。強いのは、そのあとの動詞。" }
           ]
         },
@@ -611,7 +610,7 @@ window.PB_BOOK = {
             { t: "p", text: "can't の t は、うしろに母音でない音が来ると聞こえない。I can't go の t は鳴らない。" },
             { t: "name", name: "手がかりは、大きさ", text: "can't は大きくて長い。can はつぶれて短い。はっきり強く聞こえたら can't。潜っていたら can。" },
             { t: "p", text: "もうひとつ。どこが強いかを聞く。I can GO は動詞が強い。I CAN'T go は can't 自身が強い。" },
-            { t: "aloud", text: "I can go と I can't go。ならべて3回。can は小さく、can't は大きく長く。" },
+            { t: "aloud", text: "まず1回ずつ聞く。I can go と I can't go。can't だけ大きく長く。ならべて3回。" },
             { t: "end", text: "t を探さない。大きさを聞く。" }
           ]
         },
@@ -644,7 +643,7 @@ window.PB_BOOK = {
             { t: "word", word: "that'll の t", kana: "ɾ", name: "d に化ける t", text: "母音にはさまれているので、d のように濁る。" },
             { t: "word", word: "that'll の 'll", kana: "l̩", name: "みじかい弟＋とける音", text: "will が 'll という短い形になり（みじかい弟）、その l が母音のような音にとける（とける音）。舌先は上につけたまま。I'll、they'll、it'll も同じ。" },
             { t: "p", text: "三つ重なって、ぜんぶで1拍。棒は一本しか立たない。" },
-            { t: "aloud", text: "That'll work。1拍で言いきる。3回。" },
+            { t: "aloud", text: "棒をおして1回聞く。That'll work。ひと息で言いきる。3回。" },
             { t: "end", text: "知っている崩れ方が、三つ重なっただけ。" }
           ]
         },
@@ -660,7 +659,7 @@ window.PB_BOOK = {
             { t: "p", text: "that'll のおしりは l だけ。母音がない。だから短くて、弱い。1拍。" },
             { t: "p", text: "that all の all には、はっきりした長い母音がある。そこに拍が立つ。2拍。" },
             { t: "keep", text: "長い母音が聞こえたら that all。聞こえなかったら that'll。それだけ。" },
-            { t: "aloud", text: "That'll work と Is that all? ならべて3回。" },
+            { t: "aloud", text: "棒をおして、1本ずつ聞く。That'll work と Is that all? ならべて3回。" },
             { t: "end", text: "長い母音が、あるか、ないか。" }
           ]
         },
@@ -675,7 +674,7 @@ window.PB_BOOK = {
             { t: "beat", en: "do you", units: [ { s: "{d}o _you_", ipa: "dʒu", w: 2 } ] },
             { t: "p", text: "これは、前の章の what you と同じだ。d と you がまざって、別の音が生まれる。" },
             { t: "cross", text: "「生まれる音」。t と you、d と you。どちらも、二つがまざって三つめの音になる。同じ仕組みが、また出てきた。" },
-            { t: "aloud", text: "do you。1拍で、3回。" },
+            { t: "aloud", text: "棒をおして1回聞く。do you。ひとかたまりで、3回。" },
             { t: "end", text: "d と you がまざる。前の章と同じ。" }
           ]
         },
@@ -690,7 +689,7 @@ window.PB_BOOK = {
             { t: "word", word: "wake up", kana: "ˈweɪkʌp", name: "くっつく音", text: "wake のおしりと up の頭がつながって、ひとかたまりになる。" },
             { t: "beat", en: "Do you usually wake up early?", units: [ { s: "{D}o _you_", ipa: "dʒu", w: 2 }, { s: "usu_a_lly", ipa: "ˈjuːʒəli", w: 3, on: true }, { s: "wake up", ipa: "ˈweɪkʌp", w: 3, on: true }, { s: "early", ipa: "ˈɚli", w: 2, on: true } ] },
             { t: "cross", text: "オーストラリアでは wake の母音が ai に寄る。おまけの章にその話がある。" },
-            { t: "aloud", text: "Do you usually wake up early? かたまりごとに3回。言えるところだけでいい。" },
+            { t: "aloud", text: "棒をひとつずつ押して、聞いて、3回。最後に、ぜんぶつなげて1回。言えるところだけでいい。" },
             { t: "end", text: "同じ崩れ方が、別の文でまた出てきた。" }
           ]
         },
@@ -760,7 +759,7 @@ window.PB_BOOK = {
             { t: "p", text: "そのうしろの supplier も、日本語のサプライヤーと、ほとんど同じ。" },
             { t: "soramimi", text: "「さ、プライヤー」。工具が出てきたように聞こえる。布を買いに行く話なのに。" },
             { t: "p", text: "英語をくずすと、日本語になっているカタカナ語に戻る。おかしな話だが、よく起きる。" },
-            { t: "aloud", text: "find a supplier。二つの山で、3回。" },
+            { t: "aloud", text: "棒をおして1回聞く。find a supplier。find と a は切らない。3回。" },
             { t: "end", text: "くずれた英語は、カタカナ語に近づく。" }
           ]
         },
@@ -778,7 +777,7 @@ window.PB_BOOK = {
             { t: "cross", text: "道路標識の「ワンウェイ」。オーストラリアでは way の母音が ai に寄る。日本語になっている言葉ほど、崩れると詰まりやすい。" },
             { t: "word", word: "you can", kana: "jəkən", name: "ちぢむ単語", text: "前の章そのまま。can ははっきり言わない。" },
             { t: "keep", text: "that's の「ツ」は落とさない。これが「〜である」の印だ。落とすと文がこわれる。" },
-            { t: "aloud", text: "you can find a supplier。三つの山で、3回。" },
+            { t: "aloud", text: "棒をひとつずつ押して、聞いて、3回。最後に、ぜんぶつなげて1回。" },
             { t: "end", text: "10の単語が、4つの山になった。" }
           ]
         },
@@ -789,13 +788,13 @@ window.PB_BOOK = {
             { t: "h", text: "いちばん丁寧な音が、先に消える" },
             { t: "p", text: "most importantly。日本人は、字のとおりに七つの音で言おうとする。" },
             { t: "p", text: "ところが、ネイティブの口から出てくるのは、これだ。" },
-            { t: "beat", en: "most importantly", units: [ { s: "most", ipa: "ˈmoʊst", w: 2, on: true, tie: true }, { s: "im", ipa: "ɪm", w: 1 }, { s: "por", ipa: "ˈpɔɹ", w: 2, on: true, tie: true }, { s: "tan[t]_ly_", ipa: "ʔn̩li", w: 2 } ] },
+            { t: "beat", en: "most importantly", units: [ { s: "most", ipa: "ˈmoʊst", w: 2, on: true, tie: true }, { s: "im", ipa: "ɪm", w: 1 }, { s: "por", ipa: "ˈpɔɹ", w: 2, on: true, tie: true }, { s: "tan[t]_ly_", ipa: "nli", w: 2 } ] },
             { t: "p", text: "important のまん中の t が、どこにもない。" },
             { t: "p", text: "いちばん丁寧に言っているつもりの音が、ネイティブがまっさきに捨てる音だった。" },
             { t: "name", name: "n に飲まれる音", text: "n のとなりの t や d は、n に飲まれて消える。twenty、winter、internet、didn't。どれも t が無くなって、n だけが残る。" },
             { t: "beat", en: "twenty", units: [ { s: "twen", ipa: "ˈtwɛ", w: 2, on: true, tie: true }, { s: "~t~y", ipa: "ni", w: 1 } ] },
             { t: "cross", text: "「おなじ席の音」（and の d）の、いちばん強い形だと思えばいい。あちらは d が立たないだけ。こちらは t が丸ごと無くなって、n だけが残る。" },
-            { t: "aloud", text: "twenty と winter。t を抜いて、3回ずつ。" },
+            { t: "aloud", text: "まず1回聞く。twenty。t を抜いて、n から母音へ直接つなぐ。3回。" },
             { t: "end", text: "n のとなりの t は、消える。" }
           ]
         },
@@ -807,10 +806,10 @@ window.PB_BOOK = {
             { t: "p", text: "see if。見てみる、という意味だ。" },
             { t: "p", text: "see と if を、そのまま二つ並べて言おうとすると、口が止まる。母音のあとに母音が来るからだ。" },
             { t: "p", text: "そこで、英語はすきまに小さい音を生やす。" },
-            { t: "beat", en: "see if", units: [ { s: "see", ipa: "ˈsiː", w: 2, on: true, tie: true }, { s: "if", ipa: "jɪf", w: 2 } ] },
+            { t: "beat", en: "see if", units: [ { s: "see", ipa: "ˈsiː", w: 2, on: true, tie: true }, { s: "^y^if", ipa: "jɪf", w: 2 } ] },
             { t: "name", name: "つなぎのイ・ウ", text: "母音と母音のあいだに、小さい y や w の音が生える。be able、go on、do it。どれも、つなぎ目に音がひとつ増える。" },
             { t: "cross", text: "「生まれる音」（what you）とは別もの。あちらは二つがまざって別の音になる話。こちらは、何もないすきまに生える話。" },
-            { t: "aloud", text: "see if と go on。つなぎ目を切らずに、3回ずつ。" },
+            { t: "aloud", text: "棒をおして1回聞く。see if。つなぎ目を切らずに、3回。" },
             { t: "end", text: "すきまは、埋められる。" }
           ]
         },
@@ -820,12 +819,12 @@ window.PB_BOOK = {
           blocks: [
             { t: "h", text: "また出てきた、まねする音" },
             { t: "p", text: "feel the fabric。布をさわってみる。" },
-            { t: "beat", en: "feel the fabric", units: [ { s: "feel", ipa: "ˈfiː", w: 2, on: true, tie: true }, { s: "{the}", ipa: "lə", w: 1 }, { s: "fabric", ipa: "ˈfæbɹɪk", w: 3, on: true } ] },
+            { t: "beat", en: "feel the fabric", units: [ { s: "fee{l the}", ipa: "ˈfiːlə", w: 3, on: true }, { s: "fabric", ipa: "ˈfæbɹɪk", w: 3, on: true } ] },
             { t: "p", text: "the が、どこにもない。「ザ」が消えている。" },
             { t: "p", text: "これは、もう知っている崩れ方だ。all the のときと、まったく同じ。" },
             { t: "cross", text: "l のあとの th は、l のまねをする。「まねする音」。in the や and they'll も同じ仲間。" },
             { t: "keep", text: "feel の l は、無くしてはいけない。無くすと fee（料金）に聞こえる。「ウ」でいいが、言うこと。" },
-            { t: "aloud", text: "feel the fabric。二つの山で、3回。" },
+            { t: "aloud", text: "棒をおして1回聞く。feel the fabric。the を探さずに、3回。" },
             { t: "end", text: "同じ崩れ方が、また出てきた。" }
           ]
         },
@@ -856,7 +855,7 @@ window.PB_BOOK = {
             { t: "p", text: "up の p は、音にしない。でも、唇はちゃんと閉じる。閉じないと別の音になる。" },
             { t: "cross", text: "音のない「っ」は、t だけではない。p や k でも起きる。口はその形を作るが、音は鳴らさない。" },
             { t: "p", text: "to と your は、どちらもちぢむ単語。どちらも一瞬で通りすぎる。" },
-            { t: "aloud", text: "up to your。p で唇を閉じて、音は出さずに、3回。" },
+            { t: "aloud", text: "まず1回聞く。up to your。p は唇を閉じるだけで、音は出さない。3回。" },
             { t: "end", text: "空耳が、意味まで当たることがある。" }
           ]
         },
@@ -870,7 +869,7 @@ window.PB_BOOK = {
             { t: "p", text: "まん中の d は、軽く残る。" },
             { t: "p", text: "ここから先は覚えなくていい。くだけた速い場面でだけ、この d も n に飲まれて、n だけになることがある。" },
             { t: "keep", text: "おしりの「ズ」は落とさない。これが「いくつもある」という印だ。quality is の「ズ」も同じ。" },
-            { t: "aloud", text: "standards。おしりの z まで言って、3回。" },
+            { t: "aloud", text: "まず1回聞く。standards。おしりの z まで言う。3回。" },
             { t: "end", text: "おしりのズは、いつも大事。" }
           ]
         },
@@ -879,13 +878,13 @@ window.PB_BOOK = {
           title: "18の単語が、8つの山に",
           blocks: [
             { t: "h", text: "18の単語が、8つの山に" },
-            { t: "beat", en: "And most importantly,", units: [ { s: "An~d~", ipa: "ən", w: 1, tie: true }, { s: "most", ipa: "ˈmoʊst", w: 2, on: true, tie: true }, { s: "im", ipa: "ɪm", w: 1 }, { s: "por", ipa: "ˈpɔɹ", w: 2, on: true, tie: true }, { s: "tan[t]_ly_", ipa: "ʔn̩li", w: 2 } ] },
-            { t: "beat", en: "you can actually feel the fabric,", units: [ { s: "_you_ _can_", ipa: "jəkən", w: 2, tie: true }, { s: "actu_a_lly", ipa: "ˈækʃəli", w: 3, on: true }, { s: "feel", ipa: "ˈfiː", w: 2, on: true, tie: true }, { s: "{the}", ipa: "lə", w: 1 }, { s: "fabric", ipa: "ˈfæbɹɪk", w: 3, on: true } ] },
-            { t: "beat", en: "see if the quality is", units: [ { s: "see", ipa: "ˈsiː", w: 2, on: true, tie: true }, { s: "if", ipa: "jɪf", w: 1 }, { s: "the", ipa: "ðə", w: 1, tie: true }, { s: "quali{t}y is", ipa: "ˈkwɑləɾiz", w: 4, on: true } ] },
+            { t: "beat", en: "And most importantly,", units: [ { s: "An~d~", ipa: "ən", w: 1, tie: true }, { s: "most", ipa: "ˈmoʊst", w: 2, on: true, tie: true }, { s: "im", ipa: "ɪm", w: 1 }, { s: "por", ipa: "ˈpɔɹ", w: 2, on: true, tie: true }, { s: "tan[t]_ly_", ipa: "nli", w: 2 } ] },
+            { t: "beat", en: "you can actually feel the fabric,", units: [ { s: "_you_ _can_", ipa: "jəkən", w: 2, tie: true }, { s: "actu_a_lly", ipa: "ˈækʃəli", w: 3, on: true }, { s: "fee{l the}", ipa: "ˈfiːlə", w: 3, on: true }, { s: "fabric", ipa: "ˈfæbɹɪk", w: 3, on: true } ] },
+            { t: "beat", en: "see if the quality is", units: [ { s: "see", ipa: "ˈsiː", w: 2, on: true, tie: true }, { s: "^y^if", ipa: "jɪf", w: 1 }, { s: "the", ipa: "ðə", w: 1, tie: true }, { s: "quali{t}y is", ipa: "ˈkwɑləɾiz", w: 4, on: true } ] },
             { t: "beat", en: "up to your standards.", units: [ { s: "u[p]", ipa: "ˈʌp", w: 2, on: true, tie: true }, { s: "_to_ _your_", ipa: "təjɚ", w: 2 }, { s: "stan", ipa: "ˈstæn", w: 2, on: true, tie: true }, { s: "dards", ipa: "dɚdz", w: 2 } ] },
             { t: "cross", text: "この二行は、ひと息。長いので、二つに分けて書いてある。" },
-            { t: "keep", text: "とくに大きいのは三つ。importantly、fabric、standards。かたまりの最後が、いつも大きい。" },
-            { t: "aloud", text: "かたまりを一つずつ、3回。言えるところだけでいい。" },
+            { t: "keep", text: "かたまりの最後が、いつも大きい。importantly、fabric、standards。" },
+            { t: "aloud", text: "棒をひとつずつ押して、聞いて、3回。最後に、ぜんぶつなげて1回。言えるところだけでいい。" },
             { t: "end", text: "18の単語が、8つの山になった。" }
           ]
         },
@@ -1115,7 +1114,7 @@ window.PB_BOOK = {
             { t: "kana", kana: "アニフュ・ディンノウ・ディスィグズィステッド", en: "and if you didn't know this existed", ipa: "ənɪfjə ˈdɪdn̩ˌnoʊ ðɪsɪɡˈzɪstəd" },
             { t: "kana", kana: "ゼニュ・ワジャス・ネヴァ・ノウ", en: "then you would just never know.", ipa: "ðɛnjə wəˈdʒʌs ˈnɛvɚ ˈnoʊ" },
             { t: "keep", text: "とくに大きいのは三つ。イントゥレスティン、ダン、ノウ。面白い／成立する／知らないまま。話の芯が、ちょうどこの三つに乗っている。" },
-            { t: "aloud", text: "かたまりを一つずつ、3回。言えるところだけでいい。" },
+            { t: "aloud", text: "棒をひとつずつ押して、聞いて、3回。最後に、ぜんぶつなげて1回。言えるところだけでいい。" },
             { t: "end", text: "43の単語が、17の山になった。" }
           ]
         },

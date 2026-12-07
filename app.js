@@ -85,12 +85,12 @@
   /** つづりの中の印を読む。~x~ 消える／[x] 止めるだけ／_x_ 弱い／{x} 化ける */
   function markup(text, used) {
     var out = document.createDocumentFragment();
-    var re = /~([^~]+)~|\[([^\]]+)\]|_([^_]+)_|\{([^}]+)\}/g;
+    var re = /~([^~]+)~|\[([^\]]+)\]|_([^_]+)_|\{([^}]+)\}|\^([^^]+)\^/g;
     var last = 0, m;
     while ((m = re.exec(text)) !== null) {
       if (m.index > last) out.appendChild(document.createTextNode(text.slice(last, m.index)));
-      var cls = m[1] ? "gone" : m[2] ? "held" : m[3] ? "weak" : "morph";
-      var val = m[1] || m[2] || m[3] || m[4];
+      var cls = m[1] ? "gone" : m[2] ? "held" : m[3] ? "weak" : m[4] ? "morph" : "born";
+      var val = m[1] || m[2] || m[3] || m[4] || m[5];
       if (used) used[cls] = true;
       out.appendChild(el("span", cls, val));
       last = re.lastIndex;
@@ -101,27 +101,41 @@
 
   /** 印を外した、ただのつづり（音声に渡すため） */
   function plain(text) {
-    return String(text).replace(/[~\[\]_{}]/g, "").replace(/\s+/g, " ").trim();
+    return String(text).replace(/[~\[\]_{}^]/g, "").replace(/\s+/g, " ").trim();
   }
 
   var MARK_NAMES = {
     gone: "取り消し線　その音は無い",
     held: "四角　口は作るが音は鳴らさない。長さは残る",
     weak: "小さい字　弱い。ぼやけた母音になる",
-    morph: "波線　となりの音にまざる・化ける"
+    morph: "波線　となりの音にまざる・化ける",
+    born: "小さく上に出た字　すきまに生まれた音。つづりには無い"
   };
 
   var beatNoteShown = false;   // 説明と凡例は、1ページに1回だけ
   var pageMarks = {};          // そのページに出てくる印
+  var beatCount = 0;           // そのページの棒の本数
 
   /** 拍の棒。高さ＝強さ、幅＝長さ。棒をおすと、その山だけ鳴る */
   function renderBeat(b) {
     var wrap = el("div", "beat");
-    var row = el("div", "beat-row" + ((b.units || []).length === 1 ? " one" : ""));
+    if (!beatNoteShown) {
+      beatNoteShown = true;
+      wrap.appendChild(el("div", "beat-hint", "棒ひとつが、ひとかたまり。高い棒が山（強いところ）。棒をおすと、そこだけ鳴る。"));
+      var keys = Object.keys(pageMarks);
+      if (keys.length) {
+        var leg = el("div", "beat-legend");
+        keys.forEach(function (k) { leg.appendChild(el("div", "lg " + k, MARK_NAMES[k])); });
+        wrap.appendChild(leg);
+      }
+    }
+    var single = (b.units || []).length === 1;
+    var row = el("div", "beat-row" + (single ? " one" : ""));
     var used = {};
     (b.units || []).forEach(function (u, i) {
       var unit = el("div", "bu" + (u.on ? " on" : "") + (u.tie ? " tie" : ""));
-      unit.style.flexGrow = String(u.w || 1);
+      if (single) unit.style.flex = "0 0 " + Math.min(70, (u.w || 1) * 18) + "%";
+      else unit.style.flexGrow = String(u.w || 1);
       var sp = el("div", "bu-sp");
       sp.appendChild(markup(u.s, used));
       unit.appendChild(sp);
@@ -134,19 +148,13 @@
     wrap.appendChild(row);
     if (b.en) {
       var row2 = el("div", "beat-play");
-      row2.appendChild(btn("🔊 ぜんぶ聞く", "speak", function () { say(b.en, 1); }));
-      row2.appendChild(btn("🐢 ゆっくり", "speak", function () { say(b.en, 0.6); }));
-      wrap.appendChild(row2);
-    }
-    if (!beatNoteShown) {
-      beatNoteShown = true;
-      wrap.appendChild(el("div", "beat-hint", "棒ひとつが、ひと山。高い棒が強いところ。棒をおすと、そこだけ鳴る。"));
-      var keys = Object.keys(pageMarks);
-      if (keys.length) {
-        var leg = el("div", "beat-legend");
-        keys.forEach(function (k) { leg.appendChild(el("div", "lg " + k, MARK_NAMES[k])); });
-        wrap.appendChild(leg);
+      if (beatCount > 1) {
+        row2.appendChild(btn("▶ この行", "speak tiny-speak", function () { say(b.en, 1); }));
+      } else {
+        row2.appendChild(btn("🔊 ぜんぶ聞く", "speak", function () { say(b.en, 1); }));
+        row2.appendChild(btn("🐢 ゆっくり", "speak", function () { say(b.en, 0.6); }));
       }
+      wrap.appendChild(row2);
     }
     return wrap;
   }
@@ -355,10 +363,21 @@
     paper.innerHTML = "";
     beatNoteShown = false;
     pageMarks = {};
+    beatCount = 0;
     pages[at].page.blocks.forEach(function (b) {
-      if (b.t === "beat") (b.units || []).forEach(function (u) { markup(u.s, pageMarks); });
+      if (b.t !== "beat") return;
+      beatCount++;
+      (b.units || []).forEach(function (u) { markup(u.s, pageMarks); });
     });
     pages[at].page.blocks.forEach(function (b) { paper.appendChild(renderBlock(b)); });
+    if (beatCount > 1) {
+      var all = pages[at].page.blocks.filter(function (b) { return b.t === "beat" && b.en; })
+        .map(function (b) { return b.en; }).join(" ");
+      var bar = el("div", "beat-play all");
+      bar.appendChild(btn("🔊 ぜんぶ通して聞く", "speak", function () { say(all, 1); }));
+      bar.appendChild(btn("🐢 ゆっくり", "speak", function () { say(all, 0.6); }));
+      paper.appendChild(bar);
+    }
     prefetchPage(pages[at].page);
     $("#prev").disabled = at === 0;
     var last = at === pages.length - 1;
